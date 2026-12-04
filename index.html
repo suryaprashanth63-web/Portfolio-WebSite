@@ -1,0 +1,4204 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E8E4E0" />
+  <meta
+    name="description"
+    content="Surya Prashanth — Software Developer | Web Development | App Development | Database Integration | Cybersecurity."
+  />
+  <title>Surya Prashanth — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #E8E4E0;
+      --hero-from: #EEEAE6;
+      --hero-mid: #E8E4E0;
+      --hero-to: #D8CDCA;
+      --vig: rgba(240, 236, 232, 0.35);
+      --surface: #DED8D4;
+      --surface-2: #D3CBC8;
+      --panel: #F4F0EC;
+      --line: #D5CDCA;
+      --chip-bg: rgba(242, 238, 235, 0.72);
+      --chip-line: rgba(196, 176, 176, 0.55);
+      --card: #F3F0EC;
+      --card-line: rgba(26, 24, 24, 0.08);
+      --room: #FBFAF8;
+
+      --ink: #1A1818;
+      --muted: #857878;
+      --subtle: #B5A8A8;
+      --accent: #6B5C5C;
+      --accent-warm: #6B4F4F;
+      --btn-bg: #1A1818;
+      --btn-fg: #E8E4E0;
+
+      /* Doors Wall & Floor */
+      --wall-hi: #E4DFDB;
+      --wall: #DAD4CF;
+      --casing: #F2EFEC;
+      --base: #EAE6E2;
+      --floor: #C2AE98;
+      --floor-2: #A8937E;
+
+      /* Doors Colors */
+      --d1: #22304a;
+      --d2: #4a3540;
+      --d3: #7a8670;
+      --d4: #a4552c;
+
+      /* Footer */
+      --ft-bg: #1A1818;
+      --ft-ink: #E8E4E0;
+      --ft-muted: rgba(232, 228, 224, 0.45);
+
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-mode="dark"] {
+      --bg: #1A1818;
+      --hero-from: #2A2525;
+      --hero-mid: #1F1C1C;
+      --hero-to: #141212;
+      --vig: rgba(18, 16, 16, 0.35);
+      --surface: #252222;
+      --surface-2: #2D2929;
+      --panel: #242121;
+      --line: rgba(232, 228, 224, 0.12);
+      --chip-bg: rgba(34, 31, 31, 0.78);
+      --chip-line: rgba(232, 228, 224, 0.14);
+      --card: #232020;
+      --card-line: rgba(232, 228, 224, 0.09);
+      --room: #070606;
+
+      --ink: #E8E4E0;
+      --muted: #9E9494;
+      --subtle: #665D5D;
+      --accent: #D9C6C6;
+      --accent-warm: #D9C6C6;
+      --btn-bg: #E8E4E0;
+      --btn-fg: #1A1818;
+
+      --wall-hi: #211E1E;
+      --wall: #181616;
+      --casing: #2E2A2A;
+      --base: #252222;
+      --floor: #2A2420;
+      --floor-2: #1A1614;
+
+      --d1: #1c2840;
+      --d2: #3f2d37;
+      --d3: #66705d;
+      --d4: #8c4826;
+
+      --ft-bg: #0F0E0E;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: clip;
+    }
+
+    html.room-open,
+    body.room-open,
+    html.holo-open,
+    body.holo-open {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1360px, 100%);
+      margin: 0 auto;
+      padding-left: clamp(24px, 5vw, 72px);
+      padding-right: clamp(24px, 5vw, 72px);
+    }
+
+    /* Custom cursor pill ("Click to enter" on doors) */
+    .cursor-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: #1A1818;
+      color: #E8E4E0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.9);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    html[data-mode="dark"] .cursor-pill {
+      background: #E8E4E0;
+      color: #1A1818;
+    }
+
+    .cursor-pill.is-on {
+      opacity: 1;
+      transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(1);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-pill {
+        display: none !important;
+      }
+    }
+
+    /* ============================================================
+       FIXED HEADER (.hdr) & LIVE CLOCK CHIP
+       ============================================================ */
+    .hdr {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 105;
+      padding: 18px 0;
+      transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .hdr.stuck {
+      background: var(--bg);
+      padding: 12px 0;
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .hdr.away {
+      transform: translateY(-100%);
+    }
+
+    .hdr__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-right: clamp(90px, 9vw, 132px);
+    }
+
+    .hdr__nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .hdr__nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hdr__nav a {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.72;
+      white-space: nowrap;
+      padding: 6px 2px;
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+
+    .hdr__nav a:hover,
+    .hdr__nav a.is-active {
+      opacity: 1;
+    }
+
+    .hdr__nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--chip-line);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .clock__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7FB069;
+    }
+
+    /* ============================================================
+       PULL-CORD DARK MODE SWITCH (GOLDEN CORD + HANGING DOOMSDAY)
+       ============================================================ */
+    .cord-wrap {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 340px;
+      z-index: 115;
+      pointer-events: none;
+      overflow: visible;
+      transition: transform 0.4s var(--ease), opacity 0.3s ease;
+    }
+
+    .cord-wrap.away {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    .cord-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .cord__hit {
+      position: absolute;
+      width: 84px;
+      height: 112px;
+      margin-left: -42px;
+      margin-top: -56px;
+      border: none;
+      background: transparent;
+      cursor: grab;
+      pointer-events: auto;
+      padding: 0;
+      border-radius: 26px;
+    }
+
+    .cord__hit:active {
+      cursor: grabbing;
+    }
+
+    /* ============================================================
+       HERO SECTION — Larger Portrait on LEFT, Realistic Spiral Flip Calendar on RIGHT
+       ============================================================ */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      background: radial-gradient(circle at 62% 30%, var(--hero-from) 0%, var(--hero-mid) 48%, var(--hero-to) 100%);
+      border-radius: 0 0 2rem 2rem;
+      box-shadow: 0 28px 64px rgba(26, 24, 24, 0.14);
+      padding-top: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--vig) 0%, transparent 18%, transparent 84%, var(--vig) 100%);
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(320px, 5.2fr) minmax(0, 6.8fr);
+      gap: clamp(20px, 3.6vw, 48px);
+      align-items: center;
+    }
+
+    /* Left: Large Prominent Cut-out Portrait + "Surya" Watermark */
+    .fig {
+      position: relative;
+      align-self: end;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: calc(100svh - 126px);
+      min-height: 460px;
+      max-height: 760px;
+    }
+
+    .fig__wm {
+      position: absolute;
+      left: 50%;
+      top: 10%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 10.5rem;
+      z-index: 1;
+      display: grid;
+      place-items: center center;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .fig__wm-word {
+      grid-area: 1 / 1;
+      font-size: var(--wm-size, clamp(3.8rem, 7.8vw, 8rem));
+      line-height: 0.92;
+      white-space: nowrap;
+      color: #000000;
+      opacity: 0;
+      transform-origin: center center;
+      transform: translateY(6px) scale(calc(var(--wm-fit, 1) * 0.985)) rotate(var(--rot, 0deg));
+      transition: opacity 0.48s cubic-bezier(0.37, 0, 0.23, 1), transform 0.55s var(--ease), color 0.35s ease;
+    }
+
+    html[data-mode="dark"] .fig__wm-word {
+      color: #ffffff;
+    }
+
+    .fig__wm-word.is-active {
+      opacity: var(--wm-op, 0.88);
+      transform: translateY(0) scale(var(--wm-fit, 1)) rotate(var(--rot, 0deg));
+    }
+
+    .fig__wm--f0 {
+      font-family: "Onest", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      --wm-size: clamp(3.9rem, 8vw, 8.2rem);
+      --wm-op: 0.88;
+      --rot: 0deg;
+    }
+
+    .fig__wm--f1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      letter-spacing: 0.025em;
+      --wm-size: clamp(3rem, 6.1vw, 6.2rem);
+      --wm-op: 0.88;
+      --rot: -0.7deg;
+    }
+
+    .fig__wm--f2 {
+      font-family: "Space Mono", Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      --wm-size: clamp(3.2rem, 6.6vw, 6.7rem);
+      --wm-op: 0.88;
+      --rot: 0.5deg;
+    }
+
+    .fig__wm--f3 {
+      font-family: "Syne", "Onest", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      --wm-size: clamp(2.85rem, 5.7vw, 5.8rem);
+      --wm-op: 0.88;
+      --rot: -1deg;
+    }
+
+    .fig__wm--f4 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      --wm-size: clamp(3.75rem, 7.6vw, 7.8rem);
+      --wm-op: 0.88;
+      --rot: 0.7deg;
+    }
+
+    .fig__wm--f5,
+    html[data-mode="dark"] .fig__wm--f5 {
+      font-family: "Syne", "Onest", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      color: transparent;
+      -webkit-text-stroke: 2.2px #000000;
+      --wm-size: clamp(2.75rem, 5.5vw, 5.6rem);
+      --wm-op: 0.86;
+      --rot: 0deg;
+    }
+
+    html[data-mode="dark"] .fig__wm--f5 {
+      -webkit-text-stroke-color: #ffffff;
+    }
+
+    .fig__wm--f6 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      --wm-size: clamp(3.3rem, 6.8vw, 6.9rem);
+      --wm-op: 0.88;
+      --rot: 0.9deg;
+    }
+
+    .fig__wm--f7 {
+      font-family: "Onest", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.065em;
+      --wm-size: clamp(4rem, 8.1vw, 8.3rem);
+      --wm-op: 0.88;
+      --rot: -0.5deg;
+    }
+
+    .fig__stage {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 682 / 1024;
+      height: 94%;
+      max-height: 700px;
+      cursor: pointer;
+      animation: figRise 1s var(--ease) both;
+      user-select: none;
+    }
+
+    .fig__base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 24px 36px rgba(26, 24, 24, 0.18));
+      opacity: 0;
+      transform: scale(1.014);
+      transition: opacity 2.2s cubic-bezier(0.37, 0, 0.23, 1), transform 2.4s var(--ease);
+      pointer-events: none;
+    }
+
+    .fig__base.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes figRise {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fig__card {
+      position: absolute;
+      left: 16px;
+      bottom: 24px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(26, 24, 24, 0.86);
+      backdrop-filter: blur(10px);
+      color: #E8E4E0;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s var(--ease), background-color 0.2s ease;
+    }
+
+    .fig__card:hover {
+      transform: translateY(-2px);
+      background: #1A1818;
+    }
+
+    .hero__copy {
+      position: relative;
+      z-index: 2;
+      padding: 18px clamp(56px, 5.5vw, 88px) 28px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7FB069;
+      box-shadow: 0 0 0 4px rgba(127, 176, 105, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 3.85vw, 4.0rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero h1 .soft {
+      color: var(--muted);
+    }
+
+    .hero__iam {
+      margin: 4px 0 20px;
+      font-size: clamp(2.1rem, 4vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    /* Clean Straight Spiral-Bound Flip Calendar */
+    .cal-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .cal {
+      position: relative;
+      width: min(490px, 88vw);
+      height: 98px;
+      cursor: pointer;
+      perspective: 950px;
+      perspective-origin: 50% 25%;
+    }
+
+    /* Layered paper pages beneath the card */
+    .cal__stack {
+      position: absolute;
+      inset: 5px 4px -5px 4px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow:
+        0 4px 0 var(--surface-2),
+        0 14px 32px rgba(26, 24, 24, 0.14);
+    }
+
+    /* Spiral twin-wire binding loops across the top */
+    .cal__rings {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: -9px;
+      z-index: 12;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .cal__rings span {
+      position: relative;
+      width: 7px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #8e8787 0%, #3d3838 65%, #1d1a1a 100%);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .cal__rings span::after {
+      content: "";
+      position: absolute;
+      left: -1.5px;
+      bottom: -4px;
+      width: 10px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(26, 24, 24, 0.25);
+      z-index: -1;
+    }
+
+    /* Bottom/current visible page */
+    .cal__page {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .cal__page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cal.is-flipping .cal__page::after {
+      animation: pageShadow 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes pageShadow {
+      0% { opacity: 0.7; }
+      60% { opacity: 0.2; }
+      100% { opacity: 0; }
+    }
+
+    /* Top flipping leaf: +rotateX swings OUT toward viewer (+Z) and UP over the rings */
+    .cal__leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .cal__face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .cal__front {
+      padding: 20px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cal__back {
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--panel) 100%);
+    }
+
+    .cal__leaf.is-flipping {
+      opacity: 1;
+      animation: pageFlipUp 0.85s cubic-bezier(0.32, 0.72, 0.24, 1) forwards;
+    }
+
+    @keyframes pageFlipUp {
+      0% {
+        transform: rotateX(0deg);
+        opacity: 1;
+      }
+      45% {
+        transform: rotateX(82deg);
+        opacity: 1;
+      }
+      78% {
+        transform: rotateX(148deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: rotateX(176deg);
+        opacity: 0;
+      }
+    }
+
+    .cal__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cal__role {
+      font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .hero__bio {
+      margin: 0 0 20px;
+      max-width: 52ch;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--accent);
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+
+    .btn-primary .btn__badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--btn-fg);
+      color: var(--btn-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .btn-primary:hover .btn__badge {
+      transform: translateX(3px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(128, 120, 120, 0.1);
+    }
+
+    .hero__bar {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero__bar-in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-hint span {
+      display: inline-block;
+      animation: arrowNudge 1.8s ease-in-out infinite;
+    }
+
+    @keyframes arrowNudge {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(3px);
+      }
+    }
+
+    /* ============================================================
+       DOORS SECTION (#works) — Plaster Wall + Smooth Walk-Through Zoom
+       ============================================================ */
+    .doors {
+      position: relative;
+      z-index: 1;
+      margin-top: -2rem;
+      padding: calc(2rem + 84px) 0 0;
+      background: radial-gradient(60% 48% at 50% 18%, var(--wall-hi) 0%, var(--wall) 74%);
+      color: var(--ink);
+      overflow: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    .doors__tex {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .doors .paint {
+      color: var(--ink);
+    }
+
+    .doors .doors__sub {
+      color: var(--muted);
+    }
+
+    .doors.through .doors__tex {
+      opacity: 0;
+    }
+
+    /* Crossfade veil using exact --bg so opening Showcase is 100% seamless */
+    .door-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .door-veil.is-on {
+      opacity: 1;
+    }
+
+    .paint {
+      position: relative;
+      z-index: 2;
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: clamp(2.2rem, 5.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.4s var(--ease);
+    }
+
+    .paint.in {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .doors__sub {
+      position: relative;
+      z-index: 2;
+      margin: 0 0 48px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .doors__stage {
+      position: relative;
+      padding-bottom: 44px;
+    }
+
+    .doors__stage::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 44px;
+      height: 12px;
+      background: var(--base);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      z-index: 1;
+    }
+
+    .doors__stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      background: linear-gradient(180deg, var(--floor) 0%, var(--floor-2) 100%);
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      z-index: 1;
+    }
+
+    .doors__row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
+      align-items: end;
+      max-width: 1040px;
+      margin: 0 auto;
+      transform-origin: var(--zx, 50%) var(--zy, 55%);
+      transition:
+        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Stage 1: Selected door comes forward & swings wide open while others recede */
+    .doors.approach .doors__row {
+      transform: scale(1.36);
+    }
+
+    .doors.approach .unit:not(.on),
+    .doors.through .unit:not(.on) {
+      opacity: 0 !important;
+      transform: scale(0.9);
+      filter: blur(4px);
+      transition: opacity 0.36s ease, transform 0.45s ease, filter 0.4s ease;
+    }
+
+    .doors.approach .unit.on .door-info,
+    .doors.through .unit.on .door-info {
+      opacity: 0 !important;
+      transition: opacity 0.2s ease;
+    }
+
+    .doors.approach .unit.on .opening,
+    .doors.through .unit.on .opening {
+      background: var(--bg);
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .doors.approach .unit.on .room-glow,
+    .doors.through .unit.on .room-glow {
+      background: radial-gradient(circle at 50% 48%, var(--bg) 34%, transparent 86%);
+      opacity: 1;
+    }
+
+    .doors.approach .unit.on .casing,
+    .doors.through .unit.on .casing {
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.36);
+    }
+
+    /* Stage 2: Camera pushes deep inside the open doorway arch */
+    .doors.through .doors__row {
+      transform: scale(15.5);
+      opacity: 0;
+      transition:
+        transform 0.92s cubic-bezier(0.45, 0.04, 0.16, 1),
+        opacity 0.38s ease 0.56s;
+    }
+
+    .unit {
+      position: relative;
+      opacity: 0;
+      transform: translateY(36px);
+      transition:
+        opacity 0.4s ease,
+        transform 0.65s var(--ease),
+        filter 0.35s ease;
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    .doors__row.in .unit {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+
+    .doors__row.has-on .unit:not(.on) {
+      opacity: 0.04;
+      filter: blur(1px);
+    }
+
+    .unit::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: -48px;
+      height: 84px;
+      background: radial-gradient(ellipse at 50% 80%, rgba(255, 224, 170, 0.35), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .unit.on::before {
+      opacity: 1;
+    }
+
+    .casing {
+      position: relative;
+      background: var(--casing);
+      border-radius: 999px 999px 0 0;
+      padding: 6px 6px 0;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+      transition: box-shadow 0.45s ease, background-color 0.5s ease;
+    }
+
+    .unit.on .casing {
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    .opening {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 229 / 499;
+      border-radius: 999px 999px 0 0;
+      background: var(--room);
+      overflow: visible;
+      perspective: 1200px;
+      box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .room-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px 999px 0 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 240, 208, 0.9), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .unit.on .room-glow {
+      opacity: 1;
+    }
+
+    .door-leaf {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: none;
+      padding: 0;
+      border-radius: 999px 999px 0 0;
+      background: transparent;
+      display: block;
+      cursor: pointer;
+      transform-origin: 100% 50%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .door-leaf img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px 999px 0 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .unit[data-hinge="left"] .door-leaf {
+      transform-origin: 0% 50%;
+    }
+
+    .unit[data-hinge="right"].on .door-leaf {
+      transform: rotateY(24deg);
+    }
+
+    .unit[data-hinge="right"].opening-wide .door-leaf {
+      transform: rotateY(106deg);
+    }
+
+    .unit[data-hinge="left"].on .door-leaf {
+      transform: rotateY(-24deg);
+    }
+
+    .unit[data-hinge="left"].opening-wide .door-leaf {
+      transform: rotateY(-106deg);
+    }
+
+    .door-info {
+      position: absolute;
+      top: 48%;
+      left: calc(100% + 36px);
+      width: 340px;
+      transform: translateY(-50%) translateX(-14px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.35s ease, transform 0.4s var(--ease);
+    }
+
+    .unit[data-side="left"] .door-info {
+      left: auto;
+      right: calc(100% + 36px);
+      transform: translateY(-50%) translateX(14px);
+    }
+
+    .unit.on .door-info {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .unit.opening-wide .door-info {
+      opacity: 0;
+    }
+
+    .door-info h3 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .door-info__sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 18px;
+    }
+
+    .door-info ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .door-info li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .door-info li::before {
+      content: "✓";
+      flex: 0 0 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       SHOWCASE ROOM OVERLAY (.wallv)
+       Clean Stacked Cards (Consistent Height + Scroll Dimming!)
+       ============================================================ */
+    .wallv {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: var(--bg);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: var(--portal-x, 50%) var(--portal-y, 50%);
+      transform: scale(0.86);
+      transition:
+        opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.18, 0.9, 0.24, 1);
+      will-change: transform, opacity;
+    }
+
+    .wallv.on {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .wallv--plain {
+      transform: scale(0.96);
+      transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .wallv--plain.on {
+      transform: scale(1);
+    }
+
+    .wallv__body {
+      padding-top: 96px;
+      padding-bottom: 140px;
+    }
+
+    .wallv__head {
+      margin-bottom: 48px;
+    }
+
+    .wallv__kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 10px;
+    }
+
+    .wallv__head h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 6.8vw, 5.4rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .wallv__head p {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .stack {
+      display: grid;
+      gap: 36px;
+    }
+
+    .card {
+      position: sticky;
+      top: calc(74px + var(--ci, 0) * 14px);
+      min-height: 356px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+      gap: 32px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 28px;
+      padding: clamp(24px, 3vw, 36px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 20px 44px rgba(26, 24, 24, 0.1);
+      transform-origin: 50% 0%;
+      transition: transform 0.25s ease-out, filter 0.25s ease-out;
+    }
+
+    html[data-mode="dark"] .card {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.flip .card__info {
+      order: 2;
+    }
+
+    .card.flip .card__mock {
+      order: 1;
+    }
+
+    .card__meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card__appicon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .card__tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 15px;
+      max-width: 46ch;
+    }
+
+    .card__pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .card__pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), opacity 0.2s ease;
+    }
+
+    .card__link:hover {
+      transform: translateY(-2px);
+    }
+
+    .card__link--muted {
+      background: var(--surface);
+      color: var(--accent);
+      cursor: default;
+    }
+
+    .card__link--muted:hover {
+      transform: none;
+    }
+
+    .wallv__head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card.is-hidden {
+      display: none;
+    }
+
+    .card__cap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card__cap::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7FB069;
+    }
+
+    .card__mock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      height: 310px;
+    }
+
+    .mon {
+      width: min(370px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: rotateY(-16deg) rotateX(4deg);
+      transition: transform 0.5s var(--ease);
+    }
+
+    .card:hover .mon {
+      transform: rotateY(-9deg) rotateX(2deg);
+    }
+
+    .mon__screen {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      border: 6px solid #161515;
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .mon__screen--media {
+      padding: 0;
+      overflow: hidden;
+      background: #0b0b0c;
+    }
+
+    .mon__screen--media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mon__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mon__dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mon__dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .mon__badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mon__preview {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mon__title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .mon__lines {
+      display: grid;
+      gap: 6px;
+    }
+
+    .mon__lines span {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      width: 78%;
+    }
+
+    .mon__lines span:last-child {
+      width: 48%;
+    }
+
+    .mon__stand {
+      width: 46px;
+      height: 22px;
+      background: linear-gradient(180deg, #b8b2ae, #787370);
+    }
+
+    .mon__base {
+      width: 116px;
+      height: 6px;
+      border-radius: 999px;
+      background: #948e8a;
+    }
+
+    /* Compact iPhone Mockup sized neatly inside 310px card stage so it never pokes out */
+    .phone {
+      width: 150px;
+      height: 296px;
+      border-radius: 28px;
+      padding: 7px;
+      background: linear-gradient(145deg, #4b4745, #1b1919);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.28);
+      transform: rotateY(19deg) rotateX(5deg) rotateZ(-1deg);
+      transition: transform 0.5s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover .phone {
+      transform: rotateY(10deg) rotateX(2deg) rotateZ(-0.4deg);
+    }
+
+    .phone__screen {
+      position: relative;
+      flex: 1;
+      border-radius: 22px;
+      background: linear-gradient(155deg, var(--c1), var(--c2));
+      padding: 10px 12px 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .phone__screen--media {
+      padding: 0;
+      background: #090a0d;
+    }
+
+    .phone__screen--media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone__screen--media .island-pill {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 11px;
+      border-radius: 999px;
+      background: #0a0909;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .phone__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .island {
+      width: 46px;
+      height: 12px;
+      border-radius: 999px;
+      background: #0a0909;
+    }
+
+    .phone__ui {
+      display: grid;
+      gap: 7px;
+    }
+
+    .phone__body {
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(15, 14, 14, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .phone__bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .phone__bar.short {
+      width: 58%;
+    }
+
+    /* ============================================================
+       TIMELINE ("My Story", #about)
+       Pinned 100svh Desktop Stage — Footer waits until chapters finish!
+       ============================================================ */
+    .story {
+      position: relative;
+      height: 420vh;
+      background: var(--bg);
+      overflow: visible;
+    }
+
+    .story__pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .story__vortex {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.94;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .story__amb {
+      position: absolute;
+      right: -10%;
+      top: 10%;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(164, 85, 44, 0.14), transparent 68%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .story__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .story__clock {
+      position: static;
+    }
+
+    .story__viewport {
+      position: relative;
+      height: min(68vh, 540px);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
+    }
+
+    .story__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .story__eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7FB069;
+    }
+
+    .story__h {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .story__yr {
+      display: inline-flex;
+      font-size: clamp(5rem, 11vw, 10.5rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      overflow: hidden;
+      height: 0.95em;
+    }
+
+    .dg {
+      display: inline-block;
+      height: 1em;
+      overflow: hidden;
+    }
+
+    .dg__c {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(1em);
+      transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+      transition-delay: calc(var(--di, 0) * 45ms);
+    }
+
+    .dg__c span {
+      display: block;
+      height: 1em;
+      line-height: 0.92;
+    }
+
+    .story__yr.in .dg__c {
+      transform: translateY(calc(var(--val, 0) * -1em));
+    }
+
+    .story__range {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+    }
+
+    .story__meter {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rewind-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+    }
+
+    .story__count {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .story__bar {
+      width: 112px;
+      height: 2px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .story__fill {
+      display: block;
+      height: 100%;
+      width: 50%;
+      background: var(--ink);
+      transition: width 0.25s ease-out;
+    }
+
+    /* Right Chapter Rail with solid travelled tail line */
+    .story__line {
+      position: relative;
+      padding-left: 34px;
+      padding-top: 32px;
+      padding-bottom: 72px;
+      will-change: transform;
+    }
+
+    .story__line::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 40px;
+      bottom: 72px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .story__tail {
+      position: absolute;
+      left: 5px;
+      top: 40px;
+      width: 2px;
+      height: 0;
+      background: var(--ink);
+    }
+
+    .chapter {
+      position: relative;
+      min-height: 200px;
+      padding: 24px 0 42px;
+      opacity: 0.34;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s var(--ease);
+    }
+
+    .chapter.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 42px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--subtle);
+      border: 2px solid var(--bg);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .chapter.is-active::before {
+      background: var(--ink);
+      transform: scale(1.25);
+    }
+
+    .chapter.is-now.is-active::before {
+      background: #7FB069;
+    }
+
+    .chapter__date {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+    }
+
+    .chapter h3 {
+      margin: 0 0 14px;
+      font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .chapter ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--accent);
+      display: grid;
+      gap: 10px;
+      font-size: 15.5px;
+    }
+
+    /* ============================================================
+       ROUNDED-TOP DARK CHARCOAL FOOTER (.sf)
+       ============================================================ */
+    .sf {
+      position: relative;
+      margin-top: -32px;
+      border-radius: 2rem 2rem 0 0;
+      background: var(--ft-bg);
+      color: var(--ft-ink);
+      padding: 88px 0 36px;
+      overflow: hidden;
+    }
+
+    .sf__avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-muted);
+      margin-bottom: 18px;
+    }
+
+    .sf__avail::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8FBF7A;
+      animation: pulseGreen 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(143, 191, 122, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(143, 191, 122, 0);
+      }
+    }
+
+    .sf h2 {
+      margin: 0 0 18px;
+      font-size: clamp(2.4rem, 6.8vw, 5.8rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    .sf h2 span {
+      display: block;
+      color: var(--ft-muted);
+    }
+
+    .sf__sub {
+      margin: 0 0 28px;
+      max-width: 50ch;
+      font-size: 15px;
+      color: var(--ft-muted);
+    }
+
+    .sf__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 58px;
+      border-bottom: 1px solid rgba(232, 228, 224, 0.12);
+    }
+
+    .btn-ft-light {
+      background: #E8E4E0;
+      color: #1A1818;
+    }
+
+    .btn-ft-light:hover {
+      background: #ffffff;
+    }
+
+    .btn-ft-ghost {
+      background: transparent;
+      color: #E8E4E0;
+      border-color: rgba(232, 228, 224, 0.22);
+    }
+
+    .btn-ft-ghost:hover {
+      background: rgba(232, 228, 224, 0.08);
+    }
+
+    .btn svg.btn__ico {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .btn-disabled {
+      background: rgba(232, 228, 224, 0.05);
+      border-color: rgba(232, 228, 224, 0.14);
+      color: var(--ft-muted);
+      cursor: not-allowed;
+    }
+
+    .btn-disabled small {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(232, 228, 224, 0.12);
+      color: #E8E4E0;
+      font-size: 11px;
+    }
+
+    .sf__cols {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(232, 228, 224, 0.12);
+    }
+
+    .sf__cols h4 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-muted);
+    }
+
+    .sf__cols ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .sf__cols a:hover {
+      text-decoration: underline;
+    }
+
+    .sf__bar {
+      position: relative;
+      z-index: 2;
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ft-muted);
+    }
+
+    .sf__word {
+      position: absolute;
+      left: 50%;
+      bottom: -0.18em;
+      transform: translateX(-50%);
+      font-size: clamp(5rem, 18vw, 15rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.85;
+      color: rgba(232, 228, 224, 0.08);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Holographic Ability Card Modal */
+    .holo {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 18, 18, 0.72);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .holo.is-open {
+      display: flex;
+    }
+
+    .holo__card {
+      width: min(380px, 100%);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #272323 0%, #171515 65%, #2f2826 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 26px;
+      color: #E8E4E0;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .holo__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #B5A8A8;
+      margin-bottom: 18px;
+    }
+
+    .holo__card h3 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .holo__role {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #B5A8A8;
+    }
+
+    .holo__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .holo__tags span {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .wabtn {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 96;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .wabtn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(37, 211, 102, 0.48);
+    }
+
+    .wabtn svg {
+      width: 27px;
+      height: 27px;
+      display: block;
+    }
+
+    html.holo-open .wabtn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .door-info {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        margin-top: 14px;
+        display: none;
+      }
+
+      .unit.on .door-info {
+        display: block;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .fig {
+        height: auto;
+        min-height: 360px;
+      }
+
+      .fig__stage {
+        height: auto;
+        width: min(310px, 78vw);
+      }
+
+      .hero__copy {
+        padding: 8px 0 24px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero__cta {
+        justify-content: center;
+      }
+
+      .doors__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        position: static;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .card.flip .card__info {
+        order: 1;
+      }
+
+      .card.flip .card__mock {
+        order: 2;
+      }
+
+      .story {
+        height: auto;
+        padding: 68px 0 96px;
+        overflow: hidden;
+      }
+
+      .story__pin {
+        position: relative;
+        height: auto;
+        overflow: visible;
+      }
+
+      .story__vortex {
+        inset: -68px 0 -96px;
+        height: calc(100% + 164px);
+      }
+
+      .story__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story__viewport {
+        height: auto;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .story__clock {
+        position: static;
+        text-align: center;
+      }
+
+      .story__meter {
+        justify-content: center;
+      }
+
+      .story__line {
+        padding-top: 24px;
+        padding-bottom: 24px;
+        transform: none !important;
+      }
+
+      .chapter {
+        min-height: auto;
+        padding: 24px 0 36px;
+        opacity: 1;
+        transform: none;
+      }
+
+      .sf__cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hdr__nav {
+        display: none;
+      }
+
+      .hdr__in {
+        justify-content: flex-start;
+      }
+
+      .doors__row {
+        gap: 12px;
+      }
+
+      .sf__cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .paint {
+        clip-path: none !important;
+      }
+
+      .unit,
+      .story__yr .dg__c,
+      .chapter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">Click to enter</div>
+  <div class="door-veil" id="doorVeil" aria-hidden="true"></div>
+
+  <!-- Fixed Header -->
+  <header class="hdr" id="hdr">
+    <div class="shell hdr__in">
+      <nav class="hdr__nav" aria-label="Primary navigation">
+        <a href="#top" class="is-active" data-nav="home">Home</a>
+        <a href="#works" data-door-jump="0">Web Development</a>
+        <a href="#works" data-door-jump="1">App Development</a>
+        <a href="#works" data-door-jump="2">Database Integration</a>
+        <a href="#works" data-door-jump="3">Cybersecurity</a>
+        <a href="#about" data-nav="story">My story</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="chip" id="clockChip">
+        <span class="clock__dot" aria-hidden="true"></span>
+        <span id="clockText">Local time</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hanging Doomsday Pull-Cord Dark Mode Toggle -->
+  <div class="cord-wrap" id="cordWrap">
+    <canvas class="cord-canvas" id="cordCanvas" width="640" height="680"></canvas>
+    <button
+      type="button"
+      class="cord__hit"
+      id="cordBtn"
+      aria-label="Pull hanging Doomsday figure to switch light or dark mode"
+      title="Pull to switch light / dark mode"
+    ></button>
+  </div>
+
+  <main id="top">
+    <!-- ============================================================
+         HERO — Larger Portrait on LEFT, Straight Spiral Flip Calendar on RIGHT
+         ============================================================ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="shell hero__grid">
+        <div class="fig">
+          <div class="fig__wm" aria-hidden="true">
+            <span class="fig__wm-word fig__wm--f0 is-active" id="figWmA">Surya</span>
+            <span class="fig__wm-word fig__wm--f1" id="figWmB">SURYA</span>
+          </div>
+          <div class="fig__stage" id="figStage" title="Click to switch photo">
+            <img
+              class="fig__base fig__base--1 is-active"
+              id="figImg1"
+              src="photo.png"
+              alt="Surya Prashanth"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='photo.jpg';}"
+            />
+            <img
+              class="fig__base fig__base--2"
+              id="figImg2"
+              src="photo2.png"
+              alt="Surya Prashanth"
+            />
+          </div>
+          <button type="button" class="fig__card" id="openHoloBtn">My ability card</button>
+        </div>
+
+        <div class="hero__copy">
+          <div class="eyebrow">Open to Work</div>
+          <h1>Hi, <span class="soft">I'm</span> Surya Prashanth.</h1>
+          <p class="hero__iam">I am a</p>
+
+          <div class="cal-wrap">
+            <div class="cal" id="flipCal" role="button" tabindex="0" aria-label="Role calendar — click to flip role">
+              <div class="cal__stack" aria-hidden="true"></div>
+              <div class="cal__rings" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cal__page">
+                <div class="cal__top">
+                  <span id="calNum">01 / 04</span>
+                  <span>SP &middot; BENGALURU</span>
+                </div>
+                <div class="cal__role" id="calRole">Software Developer</div>
+              </div>
+              <div class="cal__leaf" id="calLeaf" aria-hidden="true">
+                <div class="cal__face cal__front">
+                  <div class="cal__top">
+                    <span id="calLeafNum">01 / 04</span>
+                    <span>SP &middot; BENGALURU</span>
+                  </div>
+                  <div class="cal__role" id="calLeafRole">Software Developer</div>
+                </div>
+                <div class="cal__face cal__back"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero__bio">
+            I'm a Software Developer with experience in web development, app development, and database integration, complemented by cybersecurity internship experience. I build practical software solutions and keep developing my skills in cloud computing, AI, and software engineering.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn-primary" href="#contact">
+              Hire me
+              <span class="btn__badge" aria-hidden="true">&rarr;</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="seeWorkBtn">See my work</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bar">
+        <div class="shell hero__bar-in">
+          <span>Available for work</span>
+          <span>Bengaluru, India</span>
+          <span class="scroll-hint">Scroll to explore <span aria-hidden="true">&darr;</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DOORS SECTION (#works)
+         ============================================================ -->
+    <section class="doors" id="works" aria-labelledby="doorsTitle">
+      <div class="doors__tex" aria-hidden="true"></div>
+      <div class="shell">
+        <h2 class="paint" id="doorsTitle">Magic happens behind the doors</h2>
+        <p class="doors__sub">Hover a door to peek inside &mdash; click to step through.</p>
+      </div>
+
+      <div class="doors__stage" id="doorsStage">
+        <div class="shell">
+          <div class="doors__row" id="doorsRow">
+            <div class="unit" style="--i:0;" data-door="0" data-hinge="right">
+              <div class="casing">
+                <div class="opening">
+                  <div class="room-glow" aria-hidden="true"></div>
+                  <button type="button" class="door-leaf" aria-label="Enter Web Development door">
+                    <img src="door1.png" alt="Web Development door" />
+                  </button>
+                </div>
+              </div>
+              <div class="door-info">
+                <h3>Web Development</h3>
+                <div class="door-info__sub">Websites, WebGL &amp; Full-Stack</div>
+                <ul>
+                  <li>Responsive websites and interactive frontend builds</li>
+                  <li>Three.js 3D experiences, GSAP &amp; smooth scrolling</li>
+                  <li>Node.js, MongoDB &amp; secure authentication</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="unit" style="--i:1;" data-door="1" data-hinge="left">
+              <div class="casing">
+                <div class="opening">
+                  <div class="room-glow" aria-hidden="true"></div>
+                  <button type="button" class="door-leaf" aria-label="Enter App Development door">
+                    <img src="door2.png" alt="App Development door" />
+                  </button>
+                </div>
+              </div>
+              <div class="door-info">
+                <h3>App Development</h3>
+                <div class="door-info__sub">Cross-Platform Mobile Apps</div>
+                <ul>
+                  <li>Mobile apps built with React Native &amp; Expo</li>
+                  <li>Custom animations, 360&deg; product views &amp; motion sensors</li>
+                  <li>Supabase Auth, real-time messaging &amp; AI workflows</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="unit" style="--i:2;" data-door="2" data-hinge="right">
+              <div class="casing">
+                <div class="opening">
+                  <div class="room-glow" aria-hidden="true"></div>
+                  <button type="button" class="door-leaf" aria-label="Enter Database Integration door">
+                    <img src="door3.png" alt="Database Integration door" />
+                  </button>
+                </div>
+              </div>
+              <div class="door-info">
+                <h3>Database Integration</h3>
+                <div class="door-info__sub">Supabase &amp; MongoDB Atlas</div>
+                <ul>
+                  <li>Connecting applications cleanly to their data</li>
+                  <li>Supabase PostgreSQL tables, Auth &amp; Edge Functions</li>
+                  <li>MongoDB Atlas cloud clusters, schemas &amp; provisioning</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="unit" style="--i:3;" data-door="3" data-hinge="right" data-side="left">
+              <div class="casing">
+                <div class="opening">
+                  <div class="room-glow" aria-hidden="true"></div>
+                  <button type="button" class="door-leaf" aria-label="Enter Cybersecurity door">
+                    <img src="door4.png" alt="Cybersecurity door" />
+                  </button>
+                </div>
+              </div>
+              <div class="door-info">
+                <h3>Cybersecurity</h3>
+                <div class="door-info__sub">Threat Detection &amp; App Security</div>
+                <ul>
+                  <li>Understanding and reducing security risks</li>
+                  <li>Vulnerability identification &amp; network hardening</li>
+                  <li>ML-powered phishing &amp; fraud detection systems</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MY STORY TIMELINE (#about) — Pinned Desktop Stage + 5 Chapters
+         ============================================================ -->
+    <section class="story" id="about" aria-labelledby="storyTitle">
+      <div class="story__pin">
+        <canvas class="story__vortex" id="storyVortex" aria-hidden="true"></canvas>
+        <div class="story__amb" aria-hidden="true"></div>
+        <div class="shell story__grid">
+          <div class="story__clock">
+            <div class="story__eyebrow">My story</div>
+            <h2 class="story__h" id="storyTitle">Let's go back in time.</h2>
+            <div class="story__yr" id="storyYear" aria-label="2026">
+              <span class="dg"><span class="dg__c" data-digit="0" style="--di:0; --val:2;"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+              <span class="dg"><span class="dg__c" data-digit="1" style="--di:1; --val:0;"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+              <span class="dg"><span class="dg__c" data-digit="2" style="--di:2; --val:2;"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+              <span class="dg"><span class="dg__c" data-digit="3" style="--di:3; --val:6;"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+            </div>
+            <div class="story__range" id="storyRange">PROFESSIONAL SUMMARY &middot; BENGALURU</div>
+            <div class="story__meter">
+              <svg class="rewind-icon" id="rewindIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span class="story__count" id="storyCount">01 / 05</span>
+              <span class="story__bar"><span class="story__fill" id="storyFill"></span></span>
+            </div>
+          </div>
+
+          <div class="story__viewport" id="storyViewport">
+            <div class="story__line" id="storyLine">
+              <div class="story__tail" id="storyTail" aria-hidden="true"></div>
+
+              <article class="chapter is-now is-active" data-year="2026" data-step="01 / 05" data-fill="20%" data-range="PROFESSIONAL SUMMARY · BENGALURU">
+                <div class="chapter__date">Summary &middot; Cybersecurity &amp; Full-Stack Developer</div>
+                <h3>BCA Graduate &amp; Software Developer</h3>
+                <ul>
+                  <li>BCA graduate (First Class with Distinction) with hands-on experience in web development, mobile app development, Supabase &amp; MongoDB integration, and cybersecurity.</li>
+                  <li>Built real-world systems including a phishing email detector, CardGuard fraud detection model, Ripe 3D Produce Store, ApnaStage, and the Surya Fit React Native app.</li>
+                  <li>Worked 4 months at Terait Technologies Pvt Ltd (for Gouuji Software Pvt Ltd), interned at Eduphoenix Solutions, and published a blockchain communication research paper.</li>
+                </ul>
+              </article>
+
+              <article class="chapter" data-year="2026" data-step="02 / 05" data-fill="40%" data-range="SEP 2026 — DEC 2026 · 4 MONTHS">
+                <div class="chapter__date">Terait Technologies Pvt Ltd &middot; Sep 2026 &ndash; Dec 2026</div>
+                <h3>Web Developer &amp; Software Developer</h3>
+                <ul>
+                  <li>Worked for Gouuji Software Pvt Ltd through Terait Technologies Pvt Ltd as one of two developers covering both web and software development.</li>
+                  <li>Built an application, handled database design and management, and published the app on the Google Play Store.</li>
+                  <li>Debugged and resolved application errors using Supabase, APIs, AWS, and Git to keep production running reliably.</li>
+                </ul>
+              </article>
+
+              <article class="chapter" data-year="2026" data-step="03 / 05" data-fill="60%" data-range="FEB 2026 — APR 2026">
+                <div class="chapter__date">Eduphoenix Solutions &middot; Feb 2026 &ndash; Apr 2026</div>
+                <h3>Cybersecurity Intern</h3>
+                <ul>
+                  <li>Analyzed cyber threats and identified system vulnerabilities, applying structured mitigation techniques to improve security posture.</li>
+                  <li>Applied network security principles and operated industry-standard security tools to simulate cyber threat scenarios.</li>
+                  <li>Strengthened application security skills through hands-on threat analysis and risk assessment exercises.</li>
+                </ul>
+              </article>
+
+              <article class="chapter" data-year="2023" data-step="04 / 05" data-fill="80%" data-range="2023 — 2026 · BCA DEGREE">
+                <div class="chapter__date">RBANM's First Grade College, Bengaluru &middot; 2023 &ndash; 2026</div>
+                <h3>Bachelor of Computer Applications (BCA) &mdash; First Class with Distinction</h3>
+                <ul>
+                  <li>Graduated First Class with Distinction, building projects across Python, Flask, Node.js, React Native, MongoDB, and ML security.</li>
+                  <li>Developed practical full-stack, data analytics, and cybersecurity solutions throughout the programme.</li>
+                </ul>
+              </article>
+
+              <article class="chapter" data-year="2026" data-step="05 / 05" data-fill="100%" data-range="PUBLICATION · INTERNATIONAL CONFERENCE">
+                <div class="chapter__date">Publication &middot; International Conference</div>
+                <h3>Blockchain for Communication Systems</h3>
+                <ul>
+                  <li>Presented and published at an International Conference on emerging applications of blockchain technology in secure communication systems.</li>
+                  <li>Contributed original research on decentralized frameworks for communication integrity and data protection.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SHOWCASE OVERLAY (.wallv) — YOUR REAL PROJECTS & LINKS
+       EDIT PROJECTS OR ADD YOUR APK LINK HERE
+       ============================================================ -->
+  <section class="wallv" id="workRoom" aria-labelledby="roomTitle" aria-hidden="true">
+    <div class="shell wallv__body">
+      <div class="wallv__head">
+        <div class="wallv__head-row">
+          <div>
+            <div class="wallv__kicker" id="roomKicker">Behind the doors</div>
+            <h1 id="roomTitle">Selected work</h1>
+            <p id="roomSub">Live web apps, machine learning security tools, and mobile builds.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="showAllProjectsBtn">Show all 10 projects</button>
+        </div>
+      </div>
+
+      <!-- EDIT PROJECTS HERE -->
+      <div class="stack" id="workStack">
+        <!-- DOOR 0: WEB DEVELOPMENT (1/3) — Ripe. -->
+        <article class="card" data-doors="0" style="--ci:0; --c1:#2e6f40; --c2:#132a1a;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">01</span>
+              <span class="card__tag">Web Development &middot; 3D WebGL Store</span>
+            </div>
+            <h2>Ripe. &mdash; 3D Fresh Produce Store</h2>
+            <p>Single-page 3D online store for 20 products built in vanilla HTML, CSS, and JavaScript with Three.js WebGL models, GSAP ScrollTrigger, Lenis smooth scroll, and localStorage basket.</p>
+            <div class="card__pills">
+              <span class="card__pill">Three.js</span>
+              <span class="card__pill">GSAP</span>
+              <span class="card__pill">Lenis</span>
+              <span class="card__pill">HTML/CSS/JS</span>
+            </div>
+            <div class="card__actions">
+              <a class="card__link" href="https://suryaprashanth63-web.github.io/Ripe/" target="_blank" rel="noopener noreferrer">Visit live site &rarr;</a>
+              <span class="card__cap">Screen recording of the build</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/Ripe - Recording 2026-12-04 104509.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 0: WEB DEVELOPMENT (2/3) — SDL System -->
+        <article class="card flip" data-doors="0" style="--ci:1; --c1:#3a4a3f; --c2:#161e18;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">02</span>
+              <span class="card__tag">Web Development &middot; Node.js &amp; Auth</span>
+            </div>
+            <h2>SDL System &mdash; Secure Digital Legacy</h2>
+            <p>Full-stack web application engineered with Node.js and MongoDB for managing sensitive digital assets, secured with bcrypt password hashing and Google 2-Step Verification.</p>
+            <div class="card__pills">
+              <span class="card__pill">Node.js</span>
+              <span class="card__pill">MongoDB</span>
+              <span class="card__pill">Google OAuth</span>
+              <span class="card__pill">bcrypt</span>
+            </div>
+            <div class="card__actions">
+              <a class="card__link" href="https://github.com/suryaprashanth63-web" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>
+              <span class="card__cap">Screen recording of the build</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/SDL System - Recording 2026-12-04 111416.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 0: WEB DEVELOPMENT (3/3) — Fashion Site -->
+        <article class="card" data-doors="0" style="--ci:2; --c1:#52443c; --c2:#1f1916;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">03</span>
+              <span class="card__tag">Web Development &middot; Fashion Storefront</span>
+            </div>
+            <h2>Surya Fashion Premium</h2>
+            <p>Editorial fashion storefront built with clean responsive layouts, refined typography, and interactive product browsing for a luxury retail experience.</p>
+            <div class="card__pills">
+              <span class="card__pill">HTML</span>
+              <span class="card__pill">CSS</span>
+              <span class="card__pill">JavaScript</span>
+            </div>
+            <div class="card__actions">
+              <a class="card__link" href="https://suryaprashanth63-web.github.io/surya-fashion-premimum/" target="_blank" rel="noopener noreferrer">Visit live site &rarr;</a>
+              <span class="card__cap">Screen recording of the build</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/Fashion Dress Web Site - Recording 2026-12-04 110523.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 1: APP DEVELOPMENT (1/2) — ApnaStage App -->
+        <article class="card" data-doors="1" style="--ci:0; --c1:#2d2520; --c2:#12100f;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">04</span>
+              <span class="card__tag">App Development &middot; Artist &amp; Stage Platform</span>
+            </div>
+            <h2>ApnaStage App</h2>
+            <p>Mobile community &amp; stage-pitching platform for independent artists (beatboxers, rappers, singers) with open jams, raw audio/media drops, live gig pitches, DMs, and artist journey showcase.</p>
+            <div class="card__pills">
+              <span class="card__pill">React Native</span>
+              <span class="card__pill">Expo</span>
+              <span class="card__pill">Supabase</span>
+              <span class="card__pill">Real-Time DMs</span>
+            </div>
+            <div class="card__actions">
+              <span class="card__link card__link--muted">Mobile Build &middot; Android</span>
+              <span class="card__cap">Screen recording on mobile</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="phone">
+              <div class="phone__screen phone__screen--media">
+                <span class="island-pill" aria-hidden="true"></span>
+                <video
+                  src="App Recarding/Screenrecording_20261204_124950.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 1: APP DEVELOPMENT (2/2) — Muscle App (Surya Fit) -->
+        <article class="card flip" data-doors="1" style="--ci:1; --c1:#4a3540; --c2:#1f161b;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">05</span>
+              <span class="card__tag">App Development &middot; Fitness &amp; AI Coach</span>
+            </div>
+            <h2>Muscle App &mdash; Surya Fit</h2>
+            <p>Cross-platform React Native &amp; Expo fitness app featuring a custom 2D forward/inverse kinematics figure engine (207 exercises), GPS/sensor tracking, Supabase Auth, and Edge Function AI coach.</p>
+            <div class="card__pills">
+              <span class="card__pill">React Native</span>
+              <span class="card__pill">TypeScript</span>
+              <span class="card__pill">Supabase</span>
+              <span class="card__pill">AI Coach</span>
+            </div>
+            <div class="card__actions">
+              <!-- To enable direct APK download: drop surya-fit.apk in this folder and change this span to <a class="card__link" href="surya-fit.apk" download>Download APK &darr;</a> -->
+              <span class="card__link card__link--muted">APK Build &middot; Ready to attach</span>
+              <span class="card__cap">Screen recording on mobile</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="phone">
+              <div class="phone__screen phone__screen--media">
+                <span class="island-pill" aria-hidden="true"></span>
+                <video
+                  src="App Recarding/Fit Ness Screenrecording_20261204_113438.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 1: APP DEVELOPMENT (3/3) — Surya Fashion Mobile App -->
+        <article class="card" data-doors="1" style="--ci:2; --c1:#52443c; --c2:#1f1916;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">06</span>
+              <span class="card__tag">App Development &middot; Fashion Storefront App</span>
+            </div>
+            <h2>Surya Fashion Mobile App</h2>
+            <p>Mobile fashion &amp; sneaker shopping app featuring clean editorial product grids, interactive Spin 360&deg; &amp; flip cards, colour and size selectors, and live bag &amp; order tracking.</p>
+            <div class="card__pills">
+              <span class="card__pill">Mobile UI</span>
+              <span class="card__pill">360&deg; View</span>
+              <span class="card__pill">Cart &amp; Orders</span>
+              <span class="card__pill">React Native</span>
+            </div>
+            <div class="card__actions">
+              <span class="card__link card__link--muted">Mobile Build &middot; Android</span>
+              <span class="card__cap">Screen recording on mobile</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="phone">
+              <div class="phone__screen phone__screen--media">
+                <span class="island-pill" aria-hidden="true"></span>
+                <video
+                  src="App Recarding/screen-20261204-160207-1796380302027.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 2: DATABASE INTEGRATION (1/2) — Supabase Desktop View -->
+        <article class="card" data-doors="2" style="--ci:0; --c1:#234738; --c2:#0e1d17;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">07</span>
+              <span class="card__tag">Database Integration &middot; Supabase</span>
+            </div>
+            <h2>Supabase Database Architecture</h2>
+            <p>Relational PostgreSQL database design, table relationships, Row-Level Security policies, authentication management, and Edge Function integration powered by Supabase.</p>
+            <div class="card__pills">
+              <span class="card__pill">Supabase</span>
+              <span class="card__pill">PostgreSQL</span>
+              <span class="card__pill">Auth &amp; RLS</span>
+              <span class="card__pill">Edge Functions</span>
+            </div>
+            <div class="card__actions">
+              <span class="card__cap">Desktop database screen recording</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/spuerbase database - Recording 2026-12-04 122854.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 2: DATABASE INTEGRATION (2/2) — MongoDB Atlas Desktop View -->
+        <article class="card flip" data-doors="2" style="--ci:1; --c1:#14533c; --c2:#082018;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">08</span>
+              <span class="card__tag">Database Integration &middot; MongoDB Atlas</span>
+            </div>
+            <h2>MongoDB Atlas Cloud Database</h2>
+            <p>Managed NoSQL cloud cluster architecture in MongoDB Atlas covering environment provisioning, document collections, cluster configuration, and application API data connectivity.</p>
+            <div class="card__pills">
+              <span class="card__pill">MongoDB Atlas</span>
+              <span class="card__pill">NoSQL</span>
+              <span class="card__pill">Cloud Clusters</span>
+              <span class="card__pill">Node.js</span>
+            </div>
+            <div class="card__actions">
+              <span class="card__cap">Desktop database screen recording</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/Mongo Atlas Recording 2026-12-04 162139.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 3: CYBERSECURITY (1/2) — Phishing Detection Site -->
+        <article class="card" data-doors="3" style="--ci:0; --c1:#22304a; --c2:#0e1524;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">09</span>
+              <span class="card__tag">Cybersecurity &middot; NLP &amp; Flask</span>
+            </div>
+            <h2>Phishing Email Detection System</h2>
+            <p>Python &amp; Flask web detector using NLP text feature extraction and scikit-learn classification models to detect malicious email patterns and reduce false positives in real time.</p>
+            <div class="card__pills">
+              <span class="card__pill">Python</span>
+              <span class="card__pill">Flask</span>
+              <span class="card__pill">Scikit-learn</span>
+              <span class="card__pill">NLP</span>
+            </div>
+            <div class="card__actions">
+              <a class="card__link" href="https://phishing-detection-32yi.onrender.com/" target="_blank" rel="noopener noreferrer">Visit live site &rarr;</a>
+              <span class="card__cap">Screen recording of the build</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/Phising Detection Recording 2026-12-04 105830.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOOR 3: CYBERSECURITY (2/2) — Fraud Detection Site -->
+        <article class="card flip" data-doors="3" style="--ci:1; --c1:#a4552c; --c2:#3f1e0e;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">10</span>
+              <span class="card__tag">Cybersecurity &middot; Anomaly Detection</span>
+            </div>
+            <h2>CardGuard &mdash; Fraud Detection System</h2>
+            <p>Machine learning fraud detection application powered by Python, Pandas, and Scikit-learn with feature engineering, anomaly detection, and ensemble ML to flag suspicious transactions.</p>
+            <div class="card__pills">
+              <span class="card__pill">Python</span>
+              <span class="card__pill">Pandas</span>
+              <span class="card__pill">Scikit-learn</span>
+              <span class="card__pill">Ensemble ML</span>
+            </div>
+            <div class="card__actions">
+              <a class="card__link" href="https://cardguard-fraud-detection.onrender.com/" target="_blank" rel="noopener noreferrer">Visit live site &rarr;</a>
+              <span class="card__cap">Screen recording of the build</span>
+            </div>
+          </div>
+          <div class="card__mock" aria-hidden="true">
+            <div class="mon">
+              <div class="mon__screen mon__screen--media">
+                <video
+                  src="Web Site Recording/Fraud Detection Recording 2026-12-04 112041.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="mon__stand"></div>
+              <div class="mon__base"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ROUNDED-TOP DARK CHARCOAL FOOTER (.sf)
+       ============================================================ -->
+  <footer class="sf" id="contact">
+    <div class="shell">
+      <div class="sf__avail">Open to Work</div>
+      <h2>
+        Let's build it
+        <span>together.</span>
+      </h2>
+      <p class="sf__sub">Open to work. Send a message and I'll get back to you.</p>
+
+      <div class="sf__cta">
+        <a class="btn btn-ft-light" href="mailto:suryaprashanth63@gmail.com">
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          Email
+        </a>
+        <a class="btn btn-ft-ghost" href="tel:+919916073921">
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Call
+        </a>
+        <a
+          class="btn btn-ft-ghost"
+          href="https://github.com/suryaprashanth63-web"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.65 3.01 8.59 7.19 9.98.52.1.72-.22.72-.5 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.06.07 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.16-4.78-5.18 0-1.14.41-2.08 1.08-2.81-.11-.26-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.07a9.98 9.98 0 0 1 5.26 0c2.01-1.35 2.89-1.07 2.89-1.07.57 1.44.21 2.51.1 2.77.67.73 1.08 1.67 1.08 2.81 0 4.03-2.46 4.91-4.8 5.17.38.33.71.97.71 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.61.73.5A10.5 10.5 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z" />
+          </svg>
+          GitHub
+        </a>
+        <a
+          class="btn btn-ft-ghost"
+          href="https://www.linkedin.com/in/surya-prashant-a74272362"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+          LinkedIn
+        </a>
+        <a
+          class="btn btn-ft-ghost"
+          href="https://www.instagram.com/_x_jack_snopp?gwpx=dTIwaDJpMDVldTE0&amp;utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          Instagram
+        </a>
+        <a
+          class="btn btn-ft-ghost"
+          href="Surya_Prashanth_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          Resume PDF
+        </a>
+      </div>
+
+      <div class="sf__cols">
+        <div>
+          <h4>Work</h4>
+          <ul>
+            <li><a href="#works" data-door-jump="0">Web Development</a></li>
+            <li><a href="#works" data-door-jump="1">App Development</a></li>
+            <li><a href="#works" data-door-jump="2">Database Integration</a></li>
+            <li><a href="#works" data-door-jump="3">Cybersecurity</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">My story</a></li>
+            <li><a href="Surya_Prashanth_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+            <li><a href="mailto:suryaprashanth63@gmail.com">suryaprashanth63@gmail.com</a></li>
+            <li><a href="tel:+919916073921">+91 99160 73921</a></li>
+            <li><a href="https://github.com/suryaprashanth63-web" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/surya-prashant-a74272362" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/_x_jack_snopp?gwpx=dTIwaDJpMDVldTE0&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Status</h4>
+          <ul>
+            <li>Open to Work</li>
+            <li>Bengaluru, India</li>
+            <li>BCA &middot; First Class with Distinction</li>
+            <li id="footerClock">IST Time</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sf__bar">
+        <span>&copy; 2026 Surya Prashanth</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+    <div class="sf__word" aria-hidden="true">Surya</div>
+  </footer>
+
+  <!-- Holographic Ability Card Modal -->
+  <div class="holo" id="holoModal" role="dialog" aria-modal="true" aria-labelledby="holoName">
+    <div class="holo__card" id="holoCard">
+      <div class="holo__top">
+        <span>ABILITY CARD</span>
+        <span>BCA &middot; DISTINCTION</span>
+      </div>
+      <h3 id="holoName">Surya Prashanth</h3>
+      <p class="holo__role">Cybersecurity &amp; Full-Stack Developer &middot; Bengaluru</p>
+      <div class="holo__tags">
+        <span>Terait Technologies Pvt Ltd</span>
+        <span>Eduphoenix Solutions</span>
+        <span>Python &amp; Flask</span>
+        <span>Node.js &amp; MongoDB</span>
+        <span>React Native &amp; Supabase</span>
+        <span>Scikit-learn &amp; NLP</span>
+        <span>Ethical Hacking &amp; SIEM</span>
+      </div>
+      <div style="margin-bottom: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 12px; line-height: 1.45; color: #D9D2CE;">
+        <strong style="display:block; color:#E8E4E0; margin-bottom:4px;">Publication: Blockchain for Communication Systems</strong>
+        Presented and published at an International Conference on emerging applications of blockchain technology in secure communication systems. Contributed original research on decentralized frameworks for communication integrity and data protection.
+      </div>
+      <button type="button" class="btn btn-ft-light" id="closeHoloBtn">Close card</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    class="wabtn"
+    id="waBtn"
+    href="https://wa.me/919916073921"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.08c-.24.68-1.42 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.13.07.72-.17 1.4Z" />
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const root = document.documentElement;
+      const hdr = document.getElementById("hdr");
+      const hero = document.getElementById("hero");
+      const workRoom = document.getElementById("workRoom");
+
+      // 1. Live Local Time Clock
+      function updateClocks() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toLowerCase();
+        const dateStr = now.toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
+        const clockText = document.getElementById("clockText");
+        const footerClock = document.getElementById("footerClock");
+        if (clockText) clockText.textContent = `Local time · ${timeStr} · ${dateStr}`;
+        if (footerClock) footerClock.textContent = `Local time · ${timeStr}`;
+      }
+      updateClocks();
+      setInterval(updateClocks, 15000);
+
+      // 2. Smooth Inertia Scrolling (desktop wheel lerp)
+      const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      let targetScroll = window.scrollY;
+      let currentScroll = window.scrollY;
+      let smoothRaf = null;
+
+      function smoothScrollTo(y) {
+        if (reducedMotion || !isFinePointer) {
+          window.scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+          return;
+        }
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        targetScroll = Math.max(0, Math.min(maxY, y));
+        if (!smoothRaf) runSmoothScroll();
+      }
+
+      function runSmoothScroll() {
+        currentScroll += (targetScroll - currentScroll) * 0.11;
+        if (Math.abs(targetScroll - currentScroll) < 0.5) {
+          window.scrollTo(0, targetScroll);
+          currentScroll = targetScroll;
+          smoothRaf = null;
+          return;
+        }
+        window.scrollTo(0, currentScroll);
+        smoothRaf = requestAnimationFrame(runSmoothScroll);
+      }
+
+      if (isFinePointer && !reducedMotion) {
+        window.addEventListener(
+          "wheel",
+          (e) => {
+            if (root.classList.contains("room-open") || root.classList.contains("holo-open")) return;
+            if (e.ctrlKey) return;
+            e.preventDefault();
+            if (!smoothRaf) currentScroll = window.scrollY;
+            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            targetScroll = Math.max(0, Math.min(maxY, (smoothRaf ? targetScroll : window.scrollY) + e.deltaY));
+            if (!smoothRaf) runSmoothScroll();
+          },
+          { passive: false }
+        );
+
+        window.addEventListener("scroll", () => {
+          if (!smoothRaf) {
+            currentScroll = window.scrollY;
+            targetScroll = window.scrollY;
+          }
+        });
+      }
+
+      // Smooth anchor navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const href = anchor.getAttribute("href");
+          if (!href || href === "#") return;
+          const targetEl = href === "#top" ? document.body : document.querySelector(href);
+          if (!targetEl) return;
+          e.preventDefault();
+          closeRoom();
+          const y = href === "#top" ? 0 : targetEl.getBoundingClientRect().top + window.scrollY;
+          smoothScrollTo(y);
+        });
+      });
+
+      // 3. Sticky Header, Pinned Story Scroll & Rail Tail
+      const storySection = document.getElementById("about");
+      const storyViewport = document.getElementById("storyViewport");
+      const storyLine = document.getElementById("storyLine");
+      const storyTail = document.getElementById("storyTail");
+      const storyCount = document.getElementById("storyCount");
+      const storyRange = document.getElementById("storyRange");
+      const storyFill = document.getElementById("storyFill");
+      const chapters = [...document.querySelectorAll(".chapter")];
+      const storyDigits = [...document.querySelectorAll("#storyYear [data-digit]")];
+      let lastY = window.scrollY;
+
+      function setStoryYear(yearStr) {
+        if (!yearStr || storyDigits.length !== 4) return;
+        for (let i = 0; i < 4; i++) {
+          storyDigits[i].style.setProperty("--val", Number(yearStr[i] || 0));
+        }
+      }
+
+      function updateStoryOnScroll() {
+        if (!storySection || !chapters.length) return;
+        let activeIdx = 0;
+
+        if (window.innerWidth > 960 && !reducedMotion && storyViewport && storyLine) {
+          const rect = storySection.getBoundingClientRect();
+          const runway = Math.max(1, storySection.offsetHeight - window.innerHeight);
+          const t = Math.max(0, Math.min(1, -rect.top / runway));
+          const maxTravel = Math.max(0, storyLine.scrollHeight - storyViewport.clientHeight + 24);
+          storyLine.style.transform = `translate3d(0, ${(-t * maxTravel).toFixed(1)}px, 0)`;
+
+          const vpRect = storyViewport.getBoundingClientRect();
+          const focusY = vpRect.top + vpRect.height * 0.34;
+          chapters.forEach((chap, idx) => {
+            if (chap.getBoundingClientRect().top <= focusY) activeIdx = idx;
+          });
+          if (t >= 0.96) activeIdx = chapters.length - 1;
+          if (storyTail) {
+            const railMax = Math.max(0, storyLine.scrollHeight - 112);
+            storyTail.style.height = `${(t * railMax).toFixed(0)}px`;
+          }
+        } else {
+          if (storyLine) storyLine.style.transform = "";
+          const viewMid = window.innerHeight * 0.48;
+          chapters.forEach((chap, idx) => {
+            if (chap.getBoundingClientRect().top <= viewMid) activeIdx = idx;
+          });
+          if (storyLine && storyTail) {
+            const lineRect = storyLine.getBoundingClientRect();
+            const chapRect = chapters[activeIdx].getBoundingClientRect();
+            const maxH = Math.max(0, lineRect.height - 96);
+            const curH = Math.max(0, Math.min(maxH, chapRect.top + 42 - lineRect.top - 40));
+            storyTail.style.height = `${curH.toFixed(0)}px`;
+          }
+        }
+
+        chapters.forEach((chap, idx) => chap.classList.toggle("is-active", idx === activeIdx));
+        const activeChap = chapters[activeIdx];
+        if (storyCount) storyCount.textContent = activeChap.dataset.step;
+        if (storyRange) storyRange.textContent = activeChap.dataset.range;
+        if (storyFill) storyFill.style.width = activeChap.dataset.fill;
+        if (activeChap.dataset.year) setStoryYear(activeChap.dataset.year);
+      }
+
+      function onScroll() {
+        const y = window.scrollY;
+        const roomOpen = workRoom?.classList.contains("on");
+        const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
+        const cwEl = document.getElementById("cordWrap");
+        hdr?.classList.toggle("stuck", Boolean(roomOpen) || heroBottom <= 64);
+        hdr?.classList.toggle("away", !roomOpen && y > lastY && y > 240);
+        cwEl?.classList.toggle("away", Boolean(roomOpen) || y > 180 || heroBottom <= window.innerHeight * 0.62);
+        lastY = y;
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, y / maxScroll));
+
+        const rewindIcon = document.getElementById("rewindIcon");
+        if (rewindIcon && !reducedMotion) {
+          rewindIcon.style.transform = `rotate(${(-p * 720).toFixed(0)}deg)`;
+        }
+
+        updateStoryOnScroll();
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Sticky card stack scale & dim inside Showcase Room
+      const stackCards = [...document.querySelectorAll("#workStack .card")];
+      const showAllProjectsBtn = document.getElementById("showAllProjectsBtn");
+
+      function getVisibleCards() {
+        return stackCards.filter((card) => !card.classList.contains("is-hidden"));
+      }
+
+      workRoom?.addEventListener("scroll", () => {
+        if (reducedMotion || window.innerWidth <= 960) return;
+        const visible = getVisibleCards();
+        visible.forEach((card, i) => {
+          const next = visible[i + 1];
+          if (!next) {
+            card.style.transform = "";
+            card.style.filter = "";
+            return;
+          }
+          const cardTop = card.getBoundingClientRect().top;
+          const nextTop = next.getBoundingClientRect().top;
+          const dist = Math.max(0, Math.min(1, (nextTop - cardTop) / 420));
+          const scale = 0.94 + dist * 0.06;
+          const bright = 0.84 + dist * 0.16;
+          card.style.transform = `scale(${scale.toFixed(3)})`;
+          card.style.filter = `brightness(${bright.toFixed(3)})`;
+        });
+      }, { passive: true });
+
+      // 4. Hanging Doomsday Pull-Cord Canvas Physics + Light/Dark Switch
+      const cordWrap = document.getElementById("cordWrap");
+      const cordCanvas = document.getElementById("cordCanvas");
+      const cordBtn = document.getElementById("cordBtn");
+      const ctx = cordCanvas ? cordCanvas.getContext("2d") : null;
+      const doomImg = new Image();
+      let doomReady = false;
+      doomImg.onload = () => {
+        doomReady = true;
+      };
+      doomImg.src = "doomsday.png";
+
+      function toggleTheme() {
+        const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+        const apply = () => {
+          root.setAttribute("data-mode", next);
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.content = next === "dark" ? "#1A1818" : "#E8E4E0";
+        };
+        if (document.startViewTransition && !reducedMotion) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
+      }
+
+      if (ctx && cordCanvas && cordBtn) {
+        const getMetrics = () => {
+          const compact = window.innerWidth <= 640;
+          return {
+            restLen: compact ? 64 : 76,
+            maxPull: compact ? 104 : 130,
+            triggerPull: compact ? 88 : 108,
+            figH: compact ? 156 : 180, // 2x backing canvas pixels (78px / 90px CSS)
+            rightOffset: compact ? 116 : 128 // 2x backing pixels from right edge (58px / 64px CSS)
+          };
+        };
+
+        let m = getMetrics();
+        let angle = 0.02;
+        let vel = 0;
+        let len = m.restLen;
+        let lenVel = 0;
+        let dragging = false;
+        let pullTriggered = false;
+
+        window.addEventListener("resize", () => {
+          m = getMetrics();
+          if (!dragging) len = m.restLen;
+        });
+
+        cordBtn.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          pullTriggered = false;
+          cordBtn.setPointerCapture(e.pointerId);
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const rect = cordCanvas.getBoundingClientRect();
+          const anchorCssX = rect.right - m.rightOffset / 2;
+          const dx = e.clientX - anchorCssX;
+          const dy = e.clientY - rect.top - m.figH * 0.25;
+          angle = Math.max(-0.30, Math.min(0.09, dx / 180));
+          len = Math.max(m.restLen - 10, Math.min(m.maxPull, dy));
+          if (len > m.triggerPull && !pullTriggered) {
+            pullTriggered = true;
+            toggleTheme();
+          }
+        });
+
+        window.addEventListener("pointerup", () => {
+          if (!dragging) return;
+          if (!pullTriggered) toggleTheme();
+          dragging = false;
+          lenVel = -2.2;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (dragging) return;
+          const rect = cordCanvas.getBoundingClientRect();
+          const anchorCssX = rect.right - m.rightOffset / 2;
+          if (Math.abs(e.clientX - anchorCssX) < 100 && e.clientY < 260) {
+            vel = Math.max(-0.02, Math.min(0.02, vel + (e.movementX || 0) * 0.00048));
+          }
+        });
+
+        function drawCord() {
+          const w = cordCanvas.width;
+          const h = cordCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          if (!dragging && !reducedMotion) {
+            const acc = -0.026 * angle;
+            vel = (vel + acc) * 0.94;
+            angle = Math.max(-0.30, Math.min(0.09, angle + vel));
+
+            const lAcc = -0.14 * (len - m.restLen);
+            lenVel = (lenVel + lAcc) * 0.82;
+            len = Math.max(m.restLen - 14, Math.min(m.maxPull + 10, len + lenVel));
+          }
+
+          const ax = w - m.rightOffset;
+          const ay = 0;
+          const kx = ax + Math.sin(angle) * len * 2;
+          const ky = ay + Math.cos(angle) * len * 2;
+          const isDark = root.getAttribute("data-mode") === "dark";
+
+          // Golden hanging cord
+          const cordGrad = ctx.createLinearGradient(ax, ay, kx, ky);
+          cordGrad.addColorStop(0, isDark ? "#c89e42" : "#9c7524");
+          cordGrad.addColorStop(0.6, "#dbb454");
+          cordGrad.addColorStop(1, "#edd07b");
+
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(ax + Math.sin(angle) * len * 0.65, ky * 0.45, kx, ky + 6);
+          ctx.strokeStyle = cordGrad;
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          // Draw hanging Doomsday figure attached directly at the hood apex (kx, ky)
+          const figH = m.figH;
+          const figW = doomReady && doomImg.naturalHeight
+            ? (doomImg.naturalWidth / doomImg.naturalHeight) * figH
+            : figH * 0.78;
+
+          ctx.save();
+          ctx.translate(kx, ky);
+          ctx.rotate(-angle);
+          if (doomReady) {
+            if (isDark) {
+              // Subtle light rim aura in dark mode so hood & cloak stay crisp against #1A1818
+              ctx.shadowColor = "rgba(232, 228, 224, 0.22)";
+              ctx.shadowBlur = 14;
+              ctx.shadowOffsetY = 0;
+              ctx.drawImage(doomImg, -figW / 2, -2, figW, figH);
+            }
+            ctx.shadowColor = isDark ? "rgba(0, 0, 0, 0.55)" : "rgba(26, 24, 24, 0.22)";
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetY = 6;
+            ctx.drawImage(doomImg, -figW / 2, -2, figW, figH);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 14, 14, 0, Math.PI * 2);
+            ctx.fillStyle = "#c9a03f";
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Sync interactive hit zone over Doomsday's torso
+          const midX = (kx + Math.sin(angle) * (figH * 0.48)) / 2;
+          const midY = (ky + Math.cos(angle) * (figH * 0.48)) / 2;
+          cordBtn.style.left = `${midX.toFixed(1)}px`;
+          cordBtn.style.top = `${midY.toFixed(1)}px`;
+
+          requestAnimationFrame(drawCord);
+        }
+        requestAnimationFrame(drawCord);
+      }
+
+      // 5. Spiral-Bound Flip Calendar Role Cycle
+      const roles = [
+        "Software Developer",
+        "Full-Stack Web Developer",
+        "App Developer",
+        "Cybersecurity Intern"
+      ];
+      let roleIdx = 0;
+      const flipCal = document.getElementById("flipCal");
+      const calNum = document.getElementById("calNum");
+      const calRole = document.getElementById("calRole");
+      const calLeaf = document.getElementById("calLeaf");
+      const calLeafNum = document.getElementById("calLeafNum");
+      const calLeafRole = document.getElementById("calLeafRole");
+
+      function advanceRole() {
+        if (!calNum || !calRole) return;
+        const prevIdx = roleIdx;
+        roleIdx = (roleIdx + 1) % roles.length;
+        const nextLabel = `0${roleIdx + 1} / 0${roles.length}`;
+        const prevLabel = `0${prevIdx + 1} / 0${roles.length}`;
+
+        if (!reducedMotion && flipCal && calLeaf && calLeafNum && calLeafRole) {
+          calLeafNum.textContent = prevLabel;
+          calLeafRole.textContent = roles[prevIdx];
+          flipCal.classList.remove("is-flipping");
+          calLeaf.classList.remove("is-flipping");
+          void calLeaf.offsetWidth;
+          flipCal.classList.add("is-flipping");
+          calLeaf.classList.add("is-flipping");
+        }
+        calNum.textContent = nextLabel;
+        calRole.textContent = roles[roleIdx];
+      }
+
+      let calTimer = setInterval(advanceRole, 2800);
+      function triggerManualFlip() {
+        clearInterval(calTimer);
+        advanceRole();
+        calTimer = setInterval(advanceRole, 2800);
+      }
+      flipCal?.addEventListener("click", triggerManualFlip);
+      flipCal?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerManualFlip();
+        }
+      });
+
+      // 6. Doors Hover & Seamless Walk-Through Zoom Transition
+      const doorsSection = document.getElementById("works");
+      const doorsRow = document.getElementById("doorsRow");
+      const doorVeil = document.getElementById("doorVeil");
+      const units = document.querySelectorAll(".unit");
+      const cursorPill = document.getElementById("cursorPill");
+      const roomKicker = document.getElementById("roomKicker");
+      const roomTitle = document.getElementById("roomTitle");
+      const roomSub = document.getElementById("roomSub");
+      const seeWorkBtn = document.getElementById("seeWorkBtn");
+      const navLinks = document.querySelectorAll(".hdr__nav a");
+
+      const doorMeta = [
+        { kicker: "01 / Web", title: "Web Development", sub: "Ripe 3D Store, Secure Digital Legacy System, and Surya Fashion Premium." },
+        { kicker: "02 / Mobile", title: "App Development", sub: "ApnaStage, Muscle App (Surya Fit), and Surya Fashion Mobile App." },
+        { kicker: "03 / Data", title: "Database Integration", sub: "Supabase PostgreSQL architecture and MongoDB Atlas cloud database integration." },
+        { kicker: "04 / Security", title: "Cybersecurity", sub: "Phishing Email Detection System and CardGuard Fraud Detection System." }
+      ];
+
+      function clearActiveDoor() {
+        if (doorsSection?.classList.contains("through")) return;
+        doorsRow?.classList.remove("has-on");
+        units.forEach((u) => u.classList.remove("on"));
+        cursorPill?.classList.remove("is-on");
+      }
+
+      units.forEach((unit) => {
+        unit.addEventListener("mouseenter", () => {
+          if (doorsSection?.classList.contains("through")) return;
+          doorsRow?.classList.add("has-on");
+          units.forEach((u) => u.classList.toggle("on", u === unit));
+          cursorPill?.classList.add("is-on");
+        });
+        unit.addEventListener("mouseleave", clearActiveDoor);
+
+        const btn = unit.querySelector(".door-leaf");
+        btn?.addEventListener("click", () => {
+          enterDoor(unit, Number(unit.dataset.door));
+        });
+      });
+
+      if (cursorPill) {
+        window.addEventListener("mousemove", (e) => {
+          cursorPill.style.setProperty("--cx", `${e.clientX + 14}px`);
+          cursorPill.style.setProperty("--cy", `${e.clientY + 14}px`);
+        });
+      }
+
+      function setNavActive(idx) {
+        navLinks.forEach((link) => {
+          if (idx >= 0) {
+            link.classList.toggle("is-active", link.dataset.doorJump === String(idx));
+          } else {
+            link.classList.toggle("is-active", link.dataset.nav === "home");
+          }
+        });
+      }
+
+      function filterProjects(idx) {
+        let visibleIdx = 0;
+        stackCards.forEach((card) => {
+          const doorsAttr = (card.dataset.doors || "").split(",").map((s) => s.trim());
+          const match = idx < 0 || doorsAttr.includes(String(idx));
+          card.classList.toggle("is-hidden", !match);
+          card.style.transform = "";
+          card.style.filter = "";
+          if (match) {
+            card.style.setProperty("--ci", visibleIdx);
+            card.classList.toggle("flip", visibleIdx % 2 === 1);
+            visibleIdx++;
+          }
+        });
+        if (showAllProjectsBtn) {
+          showAllProjectsBtn.style.display = idx >= 0 ? "inline-flex" : "none";
+        }
+      }
+
+      let doorTimers = [];
+      let isEnteringDoor = false;
+
+      function clearDoorTimers() {
+        doorTimers.forEach((id) => clearTimeout(id));
+        doorTimers = [];
+        isEnteringDoor = false;
+      }
+
+      function openRoom(idx, fromPortal = false) {
+        const meta = idx >= 0 ? doorMeta[idx] : { kicker: "Portfolio", title: "Selected work", sub: "Live web apps, machine learning security tools, and mobile builds." };
+        if (roomKicker) roomKicker.textContent = meta.kicker;
+        if (roomTitle) roomTitle.textContent = meta.title;
+        if (roomSub) roomSub.textContent = meta.sub;
+        filterProjects(idx);
+        setNavActive(idx);
+
+        if (workRoom) {
+          workRoom.classList.toggle("wallv--plain", !fromPortal);
+          workRoom.scrollTop = 0;
+          workRoom.classList.add("on");
+          workRoom.setAttribute("aria-hidden", "false");
+          root.classList.add("room-open");
+          document.body.classList.add("room-open");
+          hdr?.classList.remove("away");
+          hdr?.classList.add("stuck");
+          cordWrap?.classList.add("away");
+          workRoom.querySelectorAll("video").forEach((v) => {
+            if (!v.closest(".card.is-hidden")) v.play().catch(() => {});
+            else v.pause();
+          });
+        }
+      }
+
+      showAllProjectsBtn?.addEventListener("click", () => {
+        openRoom(-1, false);
+      });
+
+      function closeRoom() {
+        clearDoorTimers();
+        if (!workRoom) return;
+        workRoom.querySelectorAll("video").forEach((v) => v.pause());
+        workRoom.classList.remove("on", "wallv--plain");
+        workRoom.setAttribute("aria-hidden", "true");
+        root.classList.remove("room-open");
+        document.body.classList.remove("room-open");
+        doorsSection?.classList.remove("approach", "through");
+        doorVeil?.classList.remove("is-on");
+        units.forEach((u) => u.classList.remove("opening-wide", "on"));
+        doorsRow?.classList.remove("has-on");
+        cordWrap?.classList.remove("away");
+        setNavActive(-1);
+        onScroll();
+      }
+
+      function enterDoor(unit, idx) {
+        if (isEnteringDoor) return;
+        if (reducedMotion) {
+          openRoom(idx, false);
+          return;
+        }
+        clearDoorTimers();
+        isEnteringDoor = true;
+
+        const rowRect = doorsRow.getBoundingClientRect();
+        const openRect = unit.querySelector(".opening").getBoundingClientRect();
+        const zx = (((openRect.left + openRect.width / 2) - rowRect.left) / rowRect.width) * 100;
+        const zy = (((openRect.top + openRect.height * 0.48) - rowRect.top) / rowRect.height) * 100;
+        doorsRow.style.setProperty("--zx", `${zx.toFixed(1)}%`);
+        doorsRow.style.setProperty("--zy", `${zy.toFixed(1)}%`);
+
+        // Aim incoming room dolly-zoom origin directly at this doorway's viewport position
+        const vx = ((openRect.left + openRect.width / 2) / Math.max(1, window.innerWidth)) * 100;
+        const vy = ((openRect.top + openRect.height * 0.48) / Math.max(1, window.innerHeight)) * 100;
+        workRoom?.style.setProperty("--portal-x", `${vx.toFixed(1)}%`);
+        workRoom?.style.setProperty("--portal-y", `${vy.toFixed(1)}%`);
+
+        cursorPill?.classList.remove("is-on");
+        cordWrap?.classList.add("away");
+
+        // Stage 1 (0ms): Selected door steps forward & swings wide open while others recede
+        unit.classList.add("on", "opening-wide");
+        doorsSection?.classList.add("approach");
+
+        // Stage 2 (500ms): Camera pushes straight inside the open doorway
+        doorTimers.push(setTimeout(() => {
+          doorsSection?.classList.add("through");
+        }, 500));
+
+        // Stage 3 (1040ms): After entering the doorway, blend project page cleanly forward
+        doorTimers.push(setTimeout(() => {
+          openRoom(idx, true);
+          isEnteringDoor = false;
+        }, 1040));
+      }
+
+      seeWorkBtn?.addEventListener("click", () => openRoom(-1, false));
+
+      document.querySelectorAll("[data-door-jump]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const idx = Number(link.dataset.doorJump);
+          if (workRoom?.classList.contains("on")) {
+            openRoom(idx);
+            return;
+          }
+          const y = doorsSection ? doorsSection.getBoundingClientRect().top + window.scrollY : 0;
+          smoothScrollTo(y);
+          const target = units[idx];
+          if (target) {
+            doorsRow?.classList.add("has-on");
+            units.forEach((u) => u.classList.toggle("on", u === target));
+          }
+        });
+      });
+
+      // 7. Holographic Ability Card Modal
+      const holoModal = document.getElementById("holoModal");
+      const holoCard = document.getElementById("holoCard");
+      const openHoloBtn = document.getElementById("openHoloBtn");
+      const closeHoloBtn = document.getElementById("closeHoloBtn");
+
+      openHoloBtn?.addEventListener("click", () => {
+        holoModal?.classList.add("is-open");
+        root.classList.add("holo-open");
+        document.body.classList.add("holo-open");
+      });
+
+      function closeHolo() {
+        holoModal?.classList.remove("is-open");
+        root.classList.remove("holo-open");
+        document.body.classList.remove("holo-open");
+      }
+      closeHoloBtn?.addEventListener("click", closeHolo);
+      holoModal?.addEventListener("click", (e) => {
+        if (e.target === holoModal) closeHolo();
+      });
+
+      holoCard?.addEventListener("mousemove", (e) => {
+        if (reducedMotion) return;
+        const r = holoCard.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+        holoCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      });
+      holoCard?.addEventListener("mouseleave", () => {
+        holoCard.style.transform = "";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeHolo();
+          closeRoom();
+        }
+      });
+
+      // 8. Section Reveals
+      const paintEl = document.getElementById("doorsTitle");
+      const storyYear = document.getElementById("storyYear");
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        paintEl?.classList.add("in");
+        doorsRow?.classList.add("in");
+        storyYear?.classList.add("in");
+      } else {
+        const revObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                revObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+        if (paintEl) revObs.observe(paintEl);
+        if (doorsRow) revObs.observe(doorsRow);
+        if (storyYear) revObs.observe(storyYear);
+      }
+
+      // 9. Portrait Dual-Photo Smooth Crossfade + Multi-Form Kinetic Watermark
+      const figStage = document.getElementById("figStage");
+      const figImg1 = document.getElementById("figImg1");
+      const figImg2 = document.getElementById("figImg2");
+      const figWmA = document.getElementById("figWmA");
+      const figWmB = document.getElementById("figWmB");
+
+      if (figStage && figImg1 && figImg2) {
+        let activePhoto = 0; // 0 -> photo.png, 1 -> photo2.png
+        const HOLD_MS = 8800;
+
+        // Multi-form kinetic newspaper/editorial typography variations of "Surya"
+        const wmForms = [
+          { text: "Surya", cls: "fig__wm--f0" },
+          { text: "SURYA", cls: "fig__wm--f1" },
+          { text: "surya", cls: "fig__wm--f2" },
+          { text: "SuRyA", cls: "fig__wm--f3" },
+          { text: "Surya", cls: "fig__wm--f4" },
+          { text: "SURYA", cls: "fig__wm--f5" },
+          { text: "sUrYa", cls: "fig__wm--f6" },
+          { text: "surya", cls: "fig__wm--f7" }
+        ];
+        const wmClassList = wmForms.map((f) => f.cls);
+        let wmIdx = 0;
+        let wmFrontIsA = true;
+
+        function fitWatermark(el) {
+          if (!el || !el.parentElement) return;
+          el.style.setProperty("--wm-fit", "1");
+          const maxW = el.parentElement.clientWidth * 0.88;
+          const naturalW = el.scrollWidth;
+          if (maxW > 0 && naturalW > maxW) {
+            el.style.setProperty("--wm-fit", (maxW / naturalW).toFixed(3));
+          }
+        }
+
+        function stepWatermark() {
+          if (!figWmA || !figWmB) return;
+          wmIdx = (wmIdx + 1) % wmForms.length;
+          const form = wmForms[wmIdx];
+          const incoming = wmFrontIsA ? figWmB : figWmA;
+          const outgoing = wmFrontIsA ? figWmA : figWmB;
+
+          incoming.classList.remove(...wmClassList);
+          incoming.classList.add(form.cls);
+          incoming.textContent = form.text;
+          fitWatermark(incoming);
+
+          outgoing.classList.remove("is-active");
+          incoming.classList.add("is-active");
+          wmFrontIsA = !wmFrontIsA;
+        }
+
+        fitWatermark(figWmA);
+        document.fonts?.ready?.then(() => {
+          fitWatermark(wmFrontIsA ? figWmA : figWmB);
+        });
+        window.addEventListener("resize", () => {
+          fitWatermark(wmFrontIsA ? figWmA : figWmB);
+        });
+
+        if (!reducedMotion && figWmA && figWmB) {
+          setInterval(() => {
+            if (document.hidden || root.classList.contains("room-open")) return;
+            const rect = figStage.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+            stepWatermark();
+          }, 1450);
+        }
+
+        function setPortrait(idx) {
+          if (idx === activePhoto) return;
+          activePhoto = idx;
+          figImg1.classList.toggle("is-active", idx === 0);
+          figImg2.classList.toggle("is-active", idx === 1);
+          if (!reducedMotion) stepWatermark();
+        }
+
+        let photoTimer = setInterval(() => {
+          setPortrait(activePhoto === 0 ? 1 : 0);
+        }, HOLD_MS);
+
+        figStage.addEventListener("click", () => {
+          clearInterval(photoTimer);
+          setPortrait(activePhoto === 0 ? 1 : 0);
+          photoTimer = setInterval(() => {
+            setPortrait(activePhoto === 0 ? 1 : 0);
+          }, HOLD_MS);
+        });
+      }
+
+      // 10. My Story 3D Curved Particle Time-Tunnel (#storyVortex)
+      const storyVortex = document.getElementById("storyVortex");
+      const vortexCtx = storyVortex ? storyVortex.getContext("2d") : null;
+
+      if (storySection && storyVortex && vortexCtx) {
+        const RINGS = 54;
+        const SEGMENTS = 38;
+        const Z_MIN = 0.25;
+        const Z_MAX = 6.2;
+        const Z_SPAN = Z_MAX - Z_MIN;
+        const TUBE_RADIUS = 1.52;
+
+        let vw = 0;
+        let vh = 0;
+        let vdpr = 1;
+        let tunnelTravel = 0;
+        let vortexPhase = 0;
+        let lastFrameMs = 0;
+        let scrollDrive = 0;
+        let lastScrollMeasure = window.scrollY;
+        let vortexVisible = false;
+        let vortexRaf = 0;
+
+        function syncVortexSize() {
+          const rect = storyVortex.getBoundingClientRect();
+          vdpr = Math.min(1.75, window.devicePixelRatio || 1);
+          const nextW = Math.max(1, Math.round(rect.width * vdpr));
+          const nextH = Math.max(1, Math.round(rect.height * vdpr));
+          if (storyVortex.width !== nextW || storyVortex.height !== nextH) {
+            storyVortex.width = nextW;
+            storyVortex.height = nextH;
+          }
+          vw = nextW;
+          vh = nextH;
+        }
+
+        function drawVortexFrame(nowMs) {
+          syncVortexSize();
+          if (vw < 2 || vh < 2) return;
+
+          if (!lastFrameMs) lastFrameMs = nowMs;
+          const dt = Math.min(0.05, Math.max(0, (nowMs - lastFrameMs) / 1000));
+          lastFrameMs = nowMs;
+
+          const curScrollY = window.scrollY;
+          const scrollDelta = curScrollY - lastScrollMeasure;
+          lastScrollMeasure = curScrollY;
+          scrollDrive = Math.max(-0.9, Math.min(0.9, scrollDrive * 0.88 + scrollDelta * 0.0022));
+
+          if (!reducedMotion) {
+            tunnelTravel = (tunnelTravel + dt * 0.42 + scrollDrive * dt * 1.35 + Z_SPAN) % Z_SPAN;
+            vortexPhase += dt * 0.55;
+          }
+
+          const isDark = root.getAttribute("data-mode") === "dark";
+          vortexCtx.clearRect(0, 0, vw, vh);
+
+          const isCompact = window.innerWidth <= 960;
+          const originX = vw * (isCompact ? 0.50 : 0.44);
+          const originY = vh * (isCompact ? 0.35 : 0.49);
+          const fov = Math.max(vw, vh) * 0.60;
+
+          // Deep throat focal shading blended smoothly into page background
+          const throatX = originX + (-0.52 * 0.30 * fov) * 0.42;
+          const throatY = originY + (0.34 * 0.30 * fov) * 0.42;
+          const throatR = Math.min(vw, vh) * 0.46;
+          const throatGrad = vortexCtx.createRadialGradient(throatX, throatY, throatR * 0.06, throatX, throatY, throatR);
+          if (isDark) {
+            throatGrad.addColorStop(0, "rgba(10, 9, 9, 0.72)");
+            throatGrad.addColorStop(0.55, "rgba(18, 16, 16, 0.32)");
+            throatGrad.addColorStop(1, "rgba(26, 24, 24, 0)");
+          } else {
+            throatGrad.addColorStop(0, "rgba(202, 194, 186, 0.42)");
+            throatGrad.addColorStop(0.55, "rgba(220, 214, 208, 0.18)");
+            throatGrad.addColorStop(1, "rgba(232, 228, 224, 0)");
+          }
+          vortexCtx.fillStyle = throatGrad;
+          vortexCtx.fillRect(0, 0, vw, vh);
+
+          // Draw rings back-to-front for natural depth ordering
+          const ringStep = Z_SPAN / RINGS;
+          const rings = [];
+          for (let i = 0; i < RINGS; i++) {
+            const z = Z_MIN + ((i * ringStep - tunnelTravel + Z_SPAN) % Z_SPAN);
+            rings.push(z);
+          }
+          rings.sort((a, b) => b - a);
+
+          const dotRgb = isDark ? "232,228,224" : "26,24,24";
+          const warmRgb = isDark ? "212,160,122" : "164,85,44";
+          const maxAlpha = isDark ? 0.80 : 0.42;
+
+          for (let rIdx = 0; rIdx < rings.length; rIdx++) {
+            const z = rings[rIdx];
+            const depthNorm = (z - Z_MIN) / Z_SPAN; // 0 = closest, 1 = deepest throat
+            const scale = fov / (z + 0.58);
+
+            // Organic wormhole curve bending into deep center
+            const curveX =
+              -0.52 * Math.pow(depthNorm, 1.38) +
+              Math.sin(depthNorm * 3.1 - vortexPhase * 0.55) * 0.16;
+            const curveY =
+              0.34 * Math.pow(depthNorm, 1.38) +
+              Math.cos(depthNorm * 2.7 - vortexPhase * 0.45) * 0.12;
+
+            const ringCx = originX + curveX * scale;
+            const ringCy = originY + curveY * scale;
+            const rx = TUBE_RADIUS * scale;
+            const ry = TUBE_RADIUS * 0.94 * scale;
+            const twist = depthNorm * 2.35 - vortexPhase * 0.28;
+
+            // Fade smoothly at deep throat and right past camera
+            const throatFade = Math.pow(Math.max(0, 1 - depthNorm), 1.35);
+            const nearFade = Math.min(1, (z - Z_MIN) / 0.36);
+            const baseAlpha = Math.max(0, Math.min(1, throatFade * nearFade)) * maxAlpha;
+            if (baseAlpha < 0.015) continue;
+
+            const dotRadius = Math.max(0.75, (2.95 - depthNorm * 2.05) * vdpr);
+
+            for (let s = 0; s < SEGMENTS; s++) {
+              const angle = (s / SEGMENTS) * Math.PI * 2 + twist;
+              const px = ringCx + Math.cos(angle) * rx;
+              const py = ringCy + Math.sin(angle) * ry;
+
+              if (px < -16 || px > vw + 16 || py < -16 || py > vh + 16) continue;
+
+              // Subtle shimmer & warm copper-terracotta spiral highlights
+              const pulse = 0.62 + 0.38 * Math.sin(angle * 3 - depthNorm * 5 + vortexPhase * 0.8);
+              const isWarmStrand = s % 8 === 0;
+              const alpha = baseAlpha * pulse * (isWarmStrand ? 0.9 : 1);
+
+              vortexCtx.fillStyle = `rgba(${isWarmStrand ? warmRgb : dotRgb},${alpha.toFixed(3)})`;
+              vortexCtx.beginPath();
+              vortexCtx.arc(px, py, isWarmStrand ? dotRadius * 1.12 : dotRadius, 0, Math.PI * 2);
+              vortexCtx.fill();
+            }
+          }
+        }
+
+        function vortexLoop(nowMs) {
+          vortexRaf = 0;
+          if (!vortexVisible || reducedMotion) return;
+          if (!workRoom?.classList.contains("on")) {
+            drawVortexFrame(nowMs);
+          }
+          vortexRaf = requestAnimationFrame(vortexLoop);
+        }
+
+        function startVortex() {
+          if (reducedMotion) {
+            drawVortexFrame(performance.now());
+            return;
+          }
+          if (!vortexRaf && vortexVisible) {
+            lastFrameMs = performance.now();
+            vortexRaf = requestAnimationFrame(vortexLoop);
+          }
+        }
+
+        function stopVortex() {
+          if (vortexRaf) {
+            cancelAnimationFrame(vortexRaf);
+            vortexRaf = 0;
+          }
+        }
+
+        if ("IntersectionObserver" in window) {
+          const vortexObs = new IntersectionObserver(
+            (entries) => {
+              vortexVisible = entries.some((entry) => entry.isIntersecting);
+              if (vortexVisible) startVortex();
+              else stopVortex();
+            },
+            { threshold: 0.02 }
+          );
+          vortexObs.observe(storySection);
+        } else {
+          vortexVisible = true;
+          startVortex();
+        }
+
+        window.addEventListener("resize", () => {
+          syncVortexSize();
+          if (reducedMotion || vortexVisible) drawVortexFrame(performance.now());
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
