@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light">
+<html lang="en" data-mode="light" class="welcome-open">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -115,8 +115,130 @@
     html.room-open,
     body.room-open,
     html.holo-open,
-    body.holo-open {
+    body.holo-open,
+    html.welcome-open,
+    body.welcome-open {
       overflow: hidden;
+    }
+
+    /* ============================================================
+       WELCOME LANDING SCREEN (Option B — Interactive Entry Curtain)
+       ============================================================ */
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      min-height: 100svh;
+      background:
+        radial-gradient(60% 55% at 50% 30%, rgba(164, 85, 44, 0.16) 0%, rgba(26, 24, 24, 0) 70%),
+        linear-gradient(180deg, #1E1B1B 0%, #141212 100%);
+      color: #E8E4E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    .welcome.is-leaving {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .welcome.is-gone {
+      display: none;
+    }
+
+    .welcome__in {
+      width: min(760px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: figRise 0.8s var(--ease) both;
+    }
+
+    .welcome__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(232, 228, 224, 0.08);
+      border: 1px solid rgba(232, 228, 224, 0.16);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D9D2CE;
+    }
+
+    .welcome__badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8FBF7A;
+      box-shadow: 0 0 0 4px rgba(143, 191, 122, 0.22);
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 6.2vw, 5rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #E8E4E0;
+    }
+
+    .welcome h1 span {
+      display: block;
+      color: #B5A8A8;
+      font-weight: 600;
+    }
+
+    .welcome__sub {
+      margin: 0;
+      max-width: 52ch;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.55;
+      color: #A89E9E;
+    }
+
+    .welcome__cta {
+      margin-top: 8px;
+    }
+
+    .welcome__cta .btn__badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .welcome__cta .btn:hover .btn__badge {
+      transform: translateX(3px);
+    }
+
+    .welcome__hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(232, 228, 224, 0.45);
+    }
+
+    html.welcome-open .cord-wrap,
+    html.welcome-open .wabtn {
+      opacity: 0;
+      pointer-events: none;
     }
 
     body {
@@ -2241,19 +2363,29 @@
     }
 
     @media (max-width: 960px) {
+      .hero {
+        min-height: auto;
+        padding-top: 66px;
+      }
+
       .hero__grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
       }
 
       .fig {
         height: auto;
-        min-height: 360px;
+        min-height: 320px;
+      }
+
+      .fig__wm {
+        top: 8%;
+        height: 7.5rem;
       }
 
       .fig__stage {
         height: auto;
-        width: min(310px, 78vw);
+        width: min(295px, 76vw);
       }
 
       .hero__copy {
@@ -2274,6 +2406,24 @@
         position: static;
         min-height: auto;
         grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 22px;
+        border-radius: 22px;
+      }
+
+      .card__mock {
+        height: auto;
+        min-height: 220px;
+        padding: 6px 0;
+      }
+
+      .mon {
+        transform: none;
+        width: min(360px, 100%);
+      }
+
+      .phone {
+        transform: none;
       }
 
       .card.flip .card__info {
@@ -2346,14 +2496,86 @@
 
       .hdr__in {
         justify-content: flex-start;
+        padding-right: 92px;
+      }
+
+      .chip {
+        font-size: 11px;
+        padding: 6px 11px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 8.6vw, 2.6rem);
+      }
+
+      .hero__iam {
+        font-size: clamp(1.65rem, 7vw, 2.2rem);
+        margin-bottom: 16px;
+      }
+
+      .cal {
+        width: min(360px, 90vw);
+        height: 92px;
+      }
+
+      .cal__page,
+      .cal__front {
+        padding: 16px 18px 12px;
+      }
+
+      .fig__card {
+        left: 10px;
+        bottom: 12px;
+        min-height: 36px;
+        padding: 0 13px;
+        font-size: 11.5px;
+      }
+
+      .doors {
+        padding: calc(2rem + 56px) 0 0;
       }
 
       .doors__row {
         gap: 12px;
       }
 
+      .wallv__body {
+        padding-top: 76px;
+        padding-bottom: 104px;
+      }
+
+      .wallv__head {
+        margin-bottom: 28px;
+      }
+
+      .wallv__head-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .sf {
+        padding: 64px 0 92px;
+      }
+
       .sf__cols {
         grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .wabtn {
+        right: 16px;
+        bottom: 16px;
+        width: 48px;
+        height: 48px;
+      }
+
+      .wabtn svg {
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -2378,7 +2600,28 @@
     }
   </style>
 </head>
-<body>
+<body class="welcome-open">
+  <!-- Interactive Welcome Landing Page (Option B) -->
+  <section class="welcome" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome__in">
+      <div class="welcome__badge">SP &middot; Portfolio &middot; Open to Work</div>
+      <h1 id="welcomeTitle">
+        Welcome to
+        <span>Surya Prashanth.</span>
+      </h1>
+      <p class="welcome__sub">
+        Software Developer &middot; Web &amp; Mobile Apps &middot; Supabase &amp; MongoDB &middot; Cybersecurity
+      </p>
+      <div class="welcome__cta">
+        <button type="button" class="btn btn-ft-light" id="enterSiteBtn">
+          Enter Portfolio
+          <span class="btn__badge" aria-hidden="true" style="background:#1A1818;color:#E8E4E0;">&rarr;</span>
+        </button>
+      </div>
+      <div class="welcome__hint">Click Enter or press Enter key</div>
+    </div>
+  </section>
+
   <div class="cursor-pill" id="cursorPill" aria-hidden="true">Click to enter</div>
   <div class="door-veil" id="doorVeil" aria-hidden="true"></div>
 
@@ -3244,6 +3487,31 @@
       const hdr = document.getElementById("hdr");
       const hero = document.getElementById("hero");
       const workRoom = document.getElementById("workRoom");
+      const welcomeGate = document.getElementById("welcomeGate");
+      const enterSiteBtn = document.getElementById("enterSiteBtn");
+
+      // 0. Interactive Welcome Landing Page (Option B)
+      function enterPortfolio() {
+        if (!welcomeGate || welcomeGate.classList.contains("is-leaving")) return;
+        root.classList.remove("welcome-open");
+        document.body.classList.remove("welcome-open");
+        if (reducedMotion) {
+          welcomeGate.classList.add("is-gone");
+          return;
+        }
+        welcomeGate.classList.add("is-leaving");
+        setTimeout(() => {
+          welcomeGate.classList.add("is-gone");
+        }, 800);
+      }
+
+      enterSiteBtn?.addEventListener("click", enterPortfolio);
+      window.addEventListener("keydown", (e) => {
+        if (root.classList.contains("welcome-open") && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          enterPortfolio();
+        }
+      });
 
       // 1. Live Local Time Clock
       function updateClocks() {
@@ -3252,7 +3520,11 @@
         const dateStr = now.toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
         const clockText = document.getElementById("clockText");
         const footerClock = document.getElementById("footerClock");
-        if (clockText) clockText.textContent = `Local time · ${timeStr} · ${dateStr}`;
+        if (clockText) {
+          clockText.textContent = window.innerWidth <= 480
+            ? `Local time · ${timeStr}`
+            : `Local time · ${timeStr} · ${dateStr}`;
+        }
         if (footerClock) footerClock.textContent = `Local time · ${timeStr}`;
       }
       updateClocks();
