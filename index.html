@@ -2009,6 +2009,37 @@
       height: 310px;
     }
 
+    .card__mock--dual {
+      position: relative;
+    }
+
+    .card__mock--dual .mon {
+      width: min(312px, 82%);
+      margin-right: 44px;
+    }
+
+    .card__mock--dual .phone {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 110px;
+      height: 216px;
+      border-radius: 22px;
+      padding: 5px;
+      z-index: 2;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.36);
+    }
+
+    .card__mock--dual .phone__screen {
+      border-radius: 17px;
+    }
+
+    .card__mock--dual .phone__screen--media .island-pill {
+      top: 5px;
+      width: 34px;
+      height: 9px;
+    }
+
     .mon {
       width: min(370px, 100%);
       display: flex;
@@ -2809,6 +2840,30 @@
         padding: 6px 0;
       }
 
+      .card__mock--dual .mon {
+        width: min(260px, 84%);
+        margin-right: 36px;
+      }
+
+      .card__mock--dual .phone {
+        width: 82px;
+        height: 160px;
+        border-radius: 17px;
+        padding: 4px;
+        right: 4px;
+        bottom: 4px;
+      }
+
+      .card__mock--dual .phone__screen {
+        border-radius: 13px;
+      }
+
+      .card__mock--dual .phone__screen--media .island-pill {
+        top: 4px;
+        width: 26px;
+        height: 7px;
+      }
+
       .mon {
         transform: none;
         width: min(360px, 100%);
@@ -3039,7 +3094,7 @@
         </div>
         <div class="w-stat">
           <div class="w-stat__top">
-            <span class="w-stat__num" data-target="5" data-suffix="+">0+</span>
+            <span class="w-stat__num" data-target="10" data-suffix="">0</span>
             <span class="w-stat__lbl">Projects <br />Built</span>
           </div>
           <div class="w-stat__line"></div>
@@ -3222,7 +3277,7 @@
                 <h3>App Development</h3>
                 <div class="door-info__sub">Cross-Platform Mobile Apps</div>
                 <ul>
-                  <li>Mobile apps built with React Native &amp; Expo</li>
+                  <li>Mobile apps built with React Native, Expo &amp; Capacitor</li>
                   <li>Custom animations, 360&deg; product views &amp; motion sensors</li>
                   <li>Supabase Auth, real-time messaging &amp; HRMS portals</li>
                 </ul>
@@ -3454,26 +3509,30 @@
           </div>
         </article>
 
-        <!-- DOOR 0: WEB DEVELOPMENT (3/3) — Fashion Site -->
-        <article class="card" data-doors="0" style="--ci:2; --c1:#52443c; --c2:#1f1916;">
+        <!-- DOOR 0 & 1: WEB & ANDROID (3/10) — Surya Fashion Premium: Web and Android App -->
+        <article class="card" data-doors="0,1" style="--ci:2; --c1:#52443c; --c2:#1f1916;">
           <div class="card__info">
             <div class="card__meta">
               <span class="card__appicon">03</span>
-              <span class="card__tag">Web Development &middot; Fashion Storefront</span>
+              <span class="card__tag">Web &amp; Android App &middot; Capacitor Storefront</span>
             </div>
-            <h2>Surya Fashion Premium</h2>
-            <p>Editorial fashion storefront built with clean responsive layouts, refined typography, and interactive product browsing for a luxury retail experience.</p>
+            <h2>Surya Fashion Premium: Web and Android App</h2>
+            <p>Fashion storefront as a multi-page website on GitHub Pages and a single-page Android app sharing one 43-product catalog, with a 3D drag/flip/spin product card, colour themes, product search, shopping bag, a 4-stage order tracker, and salted PBKDF2 sign-up and log-in.</p>
             <div class="card__pills">
-              <span class="card__pill">HTML</span>
-              <span class="card__pill">CSS</span>
+              <span class="card__pill">HTML5</span>
+              <span class="card__pill">CSS3</span>
               <span class="card__pill">JavaScript</span>
+              <span class="card__pill">Capacitor</span>
+              <span class="card__pill">Android Gradle</span>
+              <span class="card__pill">Web Crypto API</span>
+              <span class="card__pill">Playwright</span>
             </div>
             <div class="card__actions">
               <a class="card__link" href="https://suryaprashanth63-web.github.io/surya-fashion-premimum/" target="_blank" rel="noopener noreferrer">Visit live site &rarr;</a>
-              <span class="card__cap">Screen recording of the build</span>
+              <span class="card__cap">Web &amp; Android screen recordings</span>
             </div>
           </div>
-          <div class="card__mock" aria-hidden="true">
+          <div class="card__mock card__mock--dual" aria-hidden="true">
             <div class="mon">
               <div class="mon__screen mon__screen--media">
                 <video
@@ -3487,6 +3546,19 @@
               </div>
               <div class="mon__stand"></div>
               <div class="mon__base"></div>
+            </div>
+            <div class="phone">
+              <div class="phone__screen phone__screen--media">
+                <span class="island-pill" aria-hidden="true"></span>
+                <video
+                  src="App Recarding/screen-20261204-160207-1796380302027.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
             </div>
           </div>
         </article>
@@ -3503,8 +3575,8 @@
             <div class="card__pills">
               <span class="card__pill">React Native</span>
               <span class="card__pill">Expo</span>
-              <span class="card__pill">Supabase</span>
-              <span class="card__pill">Real-Time DMs</span>
+              <span class="card__pill">TypeScript</span>
+              <span class="card__pill">Supabase (Auth, PostgreSQL, Realtime)</span>
             </div>
             <div class="card__actions">
               <span class="card__link card__link--muted">Mobile Build &middot; Android</span>
@@ -3566,48 +3638,11 @@
           </div>
         </article>
 
-        <!-- DOOR 1: APP DEVELOPMENT (3/4) — Surya Fashion Mobile App -->
-        <article class="card" data-doors="1" style="--ci:2; --c1:#52443c; --c2:#1f1916;">
-          <div class="card__info">
-            <div class="card__meta">
-              <span class="card__appicon">06</span>
-              <span class="card__tag">App Development &middot; Fashion Storefront App</span>
-            </div>
-            <h2>Surya Fashion Mobile App</h2>
-            <p>Mobile fashion &amp; sneaker shopping app featuring clean editorial product grids, interactive Spin 360&deg; &amp; flip cards, colour and size selectors, and live bag &amp; order tracking.</p>
-            <div class="card__pills">
-              <span class="card__pill">Mobile UI</span>
-              <span class="card__pill">360&deg; View</span>
-              <span class="card__pill">Cart &amp; Orders</span>
-              <span class="card__pill">React Native</span>
-            </div>
-            <div class="card__actions">
-              <span class="card__link card__link--muted">Mobile Build &middot; Android</span>
-              <span class="card__cap">Screen recording on mobile</span>
-            </div>
-          </div>
-          <div class="card__mock" aria-hidden="true">
-            <div class="phone">
-              <div class="phone__screen phone__screen--media">
-                <span class="island-pill" aria-hidden="true"></span>
-                <video
-                  src="App Recarding/screen-20261204-160207-1796380302027.mp4"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                ></video>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- DOOR 1: APP DEVELOPMENT (4/4) — HRMS App -->
+        <!-- DOOR 1: APP DEVELOPMENT (3/3) — HRMS App -->
         <article class="card flip" data-doors="1" style="--ci:3; --c1:#1e3a5f; --c2:#0c1726;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">07</span>
+              <span class="card__appicon">06</span>
               <span class="card__tag">App Development &middot; Workforce &amp; Attendance</span>
             </div>
             <h2>HRMS App &mdash; Employee Portal</h2>
@@ -3644,7 +3679,7 @@
         <article class="card" data-doors="2" style="--ci:0; --c1:#234738; --c2:#0e1d17;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">08</span>
+              <span class="card__appicon">07</span>
               <span class="card__tag">Database Integration &middot; Supabase</span>
             </div>
             <h2>Supabase Database Architecture</h2>
@@ -3681,7 +3716,7 @@
         <article class="card flip" data-doors="2" style="--ci:1; --c1:#14533c; --c2:#082018;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">09</span>
+              <span class="card__appicon">08</span>
               <span class="card__tag">Database Integration &middot; MongoDB Atlas</span>
             </div>
             <h2>MongoDB Atlas Cloud Database</h2>
@@ -3718,7 +3753,7 @@
         <article class="card" data-doors="3" style="--ci:0; --c1:#22304a; --c2:#0e1524;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">10</span>
+              <span class="card__appicon">09</span>
               <span class="card__tag">Cybersecurity &middot; NLP &amp; Flask</span>
             </div>
             <h2>Phishing Email Detection System</h2>
@@ -3756,7 +3791,7 @@
         <article class="card flip" data-doors="3" style="--ci:1; --c1:#a4552c; --c2:#3f1e0e;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">11</span>
+              <span class="card__appicon">10</span>
               <span class="card__tag">Cybersecurity &middot; Anomaly Detection</span>
             </div>
             <h2>CardGuard &mdash; Fraud Detection System</h2>
@@ -4802,8 +4837,8 @@
       const navLinks = document.querySelectorAll(".hdr__nav a");
 
       const doorMeta = [
-        { kicker: "01 / Web", title: "Web Development", sub: "Ripe 3D Store, Secure Digital Legacy System, and Surya Fashion Premium." },
-        { kicker: "02 / Mobile", title: "App Development", sub: "ApnaStage, Muscle App (Surya Fit), Surya Fashion Mobile App, and HRMS App." },
+        { kicker: "01 / Web", title: "Web Development", sub: "Ripe 3D Store, Secure Digital Legacy System, and Surya Fashion Premium (Web)." },
+        { kicker: "02 / Mobile", title: "App Development", sub: "Surya Fashion Premium (Android), ApnaStage, Muscle App (Surya Fit), and HRMS App." },
         { kicker: "03 / Data", title: "Database Integration", sub: "Supabase PostgreSQL architecture and MongoDB Atlas cloud database integration." },
         { kicker: "04 / Security", title: "Cybersecurity", sub: "Phishing Email Detection System and CardGuard Fraud Detection System." }
       ];
