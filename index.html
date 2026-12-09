@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Onest:wght@100..900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bebas+Neue&family=Cinzel:wght@700;900&family=Great+Vibes&family=Onest:wght@100..900&family=Orbitron:wght@800;900&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -906,10 +906,10 @@
       font-size: var(--wm-size, clamp(3.8rem, 7.8vw, 8rem));
       line-height: 0.92;
       white-space: nowrap;
-      color: #000000;
+      color: #1A1818;
       opacity: 0;
       transform-origin: center center;
-      transform: translateY(6px) scale(calc(var(--wm-fit, 1) * 0.985)) rotate(var(--rot, 0deg));
+      transform: translateY(6px) scaleX(calc(var(--wm-fit, 1) * 0.985)) scaleY(calc(var(--wm-fit, 1) * var(--wm-sy, 1) * 0.985)) rotate(var(--rot, 0deg));
       transition: opacity 0.48s cubic-bezier(0.37, 0, 0.23, 1), transform 0.55s var(--ease), color 0.35s ease;
     }
 
@@ -919,87 +919,166 @@
 
     .fig__wm-word.is-active {
       opacity: var(--wm-op, 0.88);
-      transform: translateY(0) scale(var(--wm-fit, 1)) rotate(var(--rot, 0deg));
+      transform: translateY(0) scaleX(var(--wm-fit, 1)) scaleY(calc(var(--wm-fit, 1) * var(--wm-sy, 1))) rotate(var(--rot, 0deg));
     }
 
+    /* 0: Ultra-Bold Modern Grotesque */
     .fig__wm--f0 {
       font-family: "Onest", sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.055em;
+      font-weight: 900;
+      letter-spacing: -0.06em;
       --wm-size: clamp(3.9rem, 8vw, 8.2rem);
       --wm-op: 0.88;
       --rot: 0deg;
     }
 
+    /* 1: Tall Condensed Poster */
     .fig__wm--f1 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 900;
-      letter-spacing: 0.025em;
-      --wm-size: clamp(3rem, 6.1vw, 6.2rem);
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      --wm-size: clamp(4.1rem, 8.4vw, 8.6rem);
+      --wm-sy: 1.15;
       --wm-op: 0.88;
-      --rot: -0.7deg;
+      --rot: -0.6deg;
     }
 
+    /* 2: Flowing Calligraphy Script */
     .fig__wm--f2 {
-      font-family: "Space Mono", Consolas, monospace;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      --wm-size: clamp(3.2rem, 6.6vw, 6.7rem);
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      --wm-size: clamp(4.6rem, 9.4vw, 9.6rem);
+      --wm-op: 0.9;
+      --rot: -3.2deg;
+    }
+
+    /* 3: Classical Carved Roman Serif */
+    .fig__wm--f3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      --wm-size: clamp(3.15rem, 6.4vw, 6.5rem);
+      --wm-op: 0.88;
+      --rot: 0deg;
+    }
+
+    /* 4: Hollow Architectural Outline */
+    .fig__wm--f4,
+    html[data-mode="dark"] .fig__wm--f4 {
+      font-family: "Syne", "Onest", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: transparent;
+      -webkit-text-stroke: 2.2px #1A1818;
+      --wm-size: clamp(2.85rem, 5.7vw, 5.8rem);
       --wm-op: 0.88;
       --rot: 0.5deg;
     }
 
-    .fig__wm--f3 {
-      font-family: "Syne", "Onest", sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      --wm-size: clamp(2.85rem, 5.7vw, 5.8rem);
-      --wm-op: 0.88;
-      --rot: -1deg;
+    html[data-mode="dark"] .fig__wm--f4 {
+      -webkit-text-stroke-color: #ffffff;
     }
 
-    .fig__wm--f4 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic;
+    /* 5: Technical Monospace + Editorial Offset */
+    .fig__wm--f5 {
+      font-family: "Space Mono", Consolas, monospace;
       font-weight: 700;
       letter-spacing: -0.02em;
-      --wm-size: clamp(3.75rem, 7.6vw, 7.8rem);
+      text-shadow: 4px 4px 0 rgba(107, 92, 92, 0.36);
+      --wm-size: clamp(3.2rem, 6.5vw, 6.6rem);
       --wm-op: 0.88;
       --rot: 0.7deg;
     }
 
-    .fig__wm--f5,
     html[data-mode="dark"] .fig__wm--f5 {
-      font-family: "Syne", "Onest", sans-serif;
-      font-weight: 800;
-      letter-spacing: 0.015em;
-      color: transparent;
-      -webkit-text-stroke: 2.2px #000000;
-      --wm-size: clamp(2.75rem, 5.5vw, 5.6rem);
-      --wm-op: 0.86;
+      text-shadow: 4px 4px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* 6: Energetic Brush Marker */
+    .fig__wm--f6 {
+      font-family: "Permanent Marker", cursive;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      --wm-size: clamp(3.6rem, 7.4vw, 7.6rem);
+      --wm-op: 0.88;
+      --rot: -2.2deg;
+    }
+
+    /* 7: Gothic Blackletter */
+    .fig__wm--f7 {
+      font-family: "UnifrakturMaguntia", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      --wm-size: clamp(4.2rem, 8.6vw, 8.8rem);
+      --wm-op: 0.9;
       --rot: 0deg;
     }
 
-    html[data-mode="dark"] .fig__wm--f5 {
-      -webkit-text-stroke-color: #ffffff;
-    }
-
-    .fig__wm--f6 {
+    /* 8: High-Fashion Italic Serif */
+    .fig__wm--f8 {
       font-family: "Playfair Display", Georgia, serif;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      --wm-size: clamp(3.3rem, 6.8vw, 6.9rem);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      --wm-size: clamp(3.8rem, 7.8vw, 8rem);
       --wm-op: 0.88;
-      --rot: 0.9deg;
+      --rot: 1.1deg;
     }
 
-    .fig__wm--f7 {
-      font-family: "Onest", sans-serif;
+    /* 9: Retro 3D Extruded Block */
+    .fig__wm--f9 {
+      font-family: "Bebas Neue", "Anton", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      color: #E8E4E0;
+      -webkit-text-stroke: 2px #1A1818;
+      text-shadow: 5px 5px 0 #1A1818;
+      --wm-size: clamp(4.15rem, 8.5vw, 8.7rem);
+      --wm-op: 0.92;
+      --rot: 0.6deg;
+    }
+
+    html[data-mode="dark"] .fig__wm--f9 {
+      color: #161414;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 5px 5px 0 #ffffff;
+    }
+
+    /* 10: Futuristic Chrome-Fade Display */
+    .fig__wm--f10 {
+      font-family: "Orbitron", sans-serif;
       font-weight: 900;
-      letter-spacing: -0.065em;
-      --wm-size: clamp(4rem, 8.1vw, 8.3rem);
-      --wm-op: 0.88;
-      --rot: -0.5deg;
+      letter-spacing: 0.09em;
+      background: linear-gradient(180deg, #1A1818 18%, rgba(26, 24, 24, 0.2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      --wm-size: clamp(2.85rem, 5.8vw, 5.9rem);
+      --wm-op: 0.92;
+      --rot: -0.4deg;
+    }
+
+    html[data-mode="dark"] .fig__wm--f10 {
+      background: linear-gradient(180deg, #FFFFFF 18%, rgba(255, 255, 255, 0.2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 11: Vintage Fat Editorial Serif */
+    .fig__wm--f11 {
+      font-family: "Abril Fatface", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #4A3B3B;
+      --wm-size: clamp(3.6rem, 7.4vw, 7.6rem);
+      --wm-op: 0.9;
+      --rot: -0.8deg;
+    }
+
+    html[data-mode="dark"] .fig__wm--f11 {
+      color: #DDD2CE;
     }
 
     .fig__stage {
@@ -4977,20 +5056,41 @@
         let activePhoto = 0; // 0 -> photo.png, 1 -> photo2.png
         const HOLD_MS = 8800;
 
-        // Multi-form kinetic newspaper/editorial typography variations of "Surya"
+        // Multi-form kinetic editorial typography variations of "Surya"
         const wmForms = [
           { text: "Surya", cls: "fig__wm--f0" },
           { text: "SURYA", cls: "fig__wm--f1" },
-          { text: "surya", cls: "fig__wm--f2" },
-          { text: "SuRyA", cls: "fig__wm--f3" },
-          { text: "Surya", cls: "fig__wm--f4" },
-          { text: "SURYA", cls: "fig__wm--f5" },
-          { text: "sUrYa", cls: "fig__wm--f6" },
-          { text: "surya", cls: "fig__wm--f7" }
+          { text: "Surya", cls: "fig__wm--f2" },
+          { text: "SURYA", cls: "fig__wm--f3" },
+          { text: "SURYA", cls: "fig__wm--f4" },
+          { text: "surya", cls: "fig__wm--f5" },
+          { text: "Surya", cls: "fig__wm--f6" },
+          { text: "Surya", cls: "fig__wm--f7" },
+          { text: "Surya", cls: "fig__wm--f8" },
+          { text: "SURYA", cls: "fig__wm--f9" },
+          { text: "SURYA", cls: "fig__wm--f10" },
+          { text: "Surya", cls: "fig__wm--f11" }
         ];
         const wmClassList = wmForms.map((f) => f.cls);
         let wmIdx = 0;
         let wmFrontIsA = true;
+
+        // Preload watermark fonts quietly so style transitions never flash fallback metrics
+        if (document.fonts?.load) {
+          [
+            "400 48px 'Anton'",
+            "400 48px 'Great Vibes'",
+            "900 48px 'Cinzel'",
+            "800 48px 'Syne'",
+            "700 48px 'Space Mono'",
+            "400 48px 'Permanent Marker'",
+            "400 48px 'UnifrakturMaguntia'",
+            "italic 900 48px 'Playfair Display'",
+            "400 48px 'Bebas Neue'",
+            "900 48px 'Orbitron'",
+            "400 48px 'Abril Fatface'"
+          ].forEach((fontSpec) => document.fonts.load(fontSpec).catch(() => {}));
+        }
 
         function fitWatermark(el) {
           if (!el || !el.parentElement) return;
@@ -5023,13 +5123,16 @@
         document.fonts?.ready?.then(() => {
           fitWatermark(wmFrontIsA ? figWmA : figWmB);
         });
+        document.fonts?.addEventListener?.("loadingdone", () => {
+          fitWatermark(wmFrontIsA ? figWmA : figWmB);
+        });
         window.addEventListener("resize", () => {
           fitWatermark(wmFrontIsA ? figWmA : figWmB);
         });
 
         if (!reducedMotion && figWmA && figWmB) {
           setInterval(() => {
-            if (document.hidden || root.classList.contains("room-open")) return;
+            if (document.hidden || root.classList.contains("room-open") || root.classList.contains("welcome-open")) return;
             const rect = figStage.getBoundingClientRect();
             if (rect.bottom < 0 || rect.top > window.innerHeight) return;
             stepWatermark();
