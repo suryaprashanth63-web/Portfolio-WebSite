@@ -15,14 +15,6 @@
     href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Onest:wght@100..900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <script>
-    try {
-      if (sessionStorage.getItem("sp_intro_seen") === "1" && location.search.indexOf("intro=1") === -1) {
-        document.documentElement.classList.remove("welcome-open");
-        document.documentElement.classList.add("intro-seen");
-      }
-    } catch (e) {}
-  </script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <style>
     :root {
@@ -140,10 +132,6 @@
     /* ============================================================
        ANIMATED WELCOME INTRO (.welcome — 9.5s GSAP Sequence)
        ============================================================ */
-    html.intro-seen #welcomeGate {
-      display: none !important;
-    }
-
     .welcome {
       position: fixed;
       inset: 0;
@@ -3945,21 +3933,19 @@
       const workRoom = document.getElementById("workRoom");
       const welcomeGate = document.getElementById("welcomeGate");
 
-      // 0. Animated 9.5s Intro Sequence (GSAP, Once per Session, Scroll-Locked)
+      // 0. Animated 9.5s Intro Sequence (GSAP, Plays on Load/Refresh, Scroll-Locked)
       (function initWelcomeIntro() {
-        const forceIntro = location.search.indexOf("intro=1") !== -1;
-        let alreadySeen = false;
         try {
-          alreadySeen = sessionStorage.getItem("sp_intro_seen") === "1" && !forceIntro;
+          sessionStorage.removeItem("sp_intro_seen");
         } catch (e) {}
 
-        if (!welcomeGate || alreadySeen) {
+        if (!welcomeGate) {
           root.classList.remove("welcome-open");
           document.body.classList.remove("welcome-open");
-          welcomeGate?.remove();
           return;
         }
 
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         root.classList.add("welcome-open");
         document.body.classList.add("welcome-open");
         window.scrollTo(0, 0);
@@ -4076,9 +4062,6 @@
           introFinished = true;
           scrollLockCtrl.abort();
           if (introTl) introTl.kill();
-          try {
-            if (!forceIntro) sessionStorage.setItem("sp_intro_seen", "1");
-          } catch (e) {}
           root.classList.remove("welcome-open");
           document.body.classList.remove("welcome-open");
           welcomeGate.remove();
