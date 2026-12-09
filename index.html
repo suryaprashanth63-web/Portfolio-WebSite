@@ -227,24 +227,28 @@
 
     .w-portfolio {
       position: absolute;
-      left: 50%;
+      left: 48%;
       top: 44%;
       transform: translate(-50%, -50%) scaleY(1.22);
       z-index: 1;
-      width: 96vw;
+      width: auto;
+      white-space: nowrap;
       display: flex;
       justify-content: center;
       align-items: center;
       font-family: "Anton", Impact, sans-serif;
-      font-size: clamp(4.8rem, 17.5vw, 21rem);
-      line-height: 0.86;
+      font-size: clamp(3.4rem, 12.6vw, 14.5rem);
+      line-height: 1.08;
+      padding: 0.06em 0;
       letter-spacing: 0.015em;
+      overflow: visible;
       pointer-events: none;
     }
 
     .w-pf-ch {
       position: relative;
       display: inline-block;
+      line-height: 1.08;
       color: transparent;
       will-change: transform, opacity;
     }
@@ -252,6 +256,8 @@
     .w-pf-fill {
       position: relative;
       display: inline-block;
+      line-height: 1.08;
+      padding: 0.04em 0.02em;
       background: linear-gradient(180deg, #E2B38F 0%, #D4A07A 44%, #82502E 82%, #3D2312 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -264,25 +270,23 @@
       position: absolute;
       inset: 0;
       display: inline-block;
-      background: linear-gradient(
-        108deg,
-        transparent 16%,
-        rgba(212, 160, 122, 0.72) 34%,
-        #FFF6EC 48%,
-        rgba(255, 224, 196, 0.96) 53%,
-        rgba(212, 160, 122, 0.72) 66%,
-        transparent 84%
+      line-height: 1.08;
+      padding: 0.04em 0.02em;
+      background: radial-gradient(
+        ellipse 66% 48% at var(--bx, 50%) var(--by, 110%),
+        #FFF8F0 0%,
+        rgba(255, 224, 196, 0.92) 28%,
+        rgba(212, 160, 122, 0.72) 52%,
+        transparent 76%
       );
-      background-size: 280% 100%;
-      background-position: 120% 0%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       mix-blend-mode: screen;
-      filter: drop-shadow(0 0 10px rgba(212, 160, 122, 0.9)) drop-shadow(0 0 24px rgba(226, 179, 143, 0.55));
+      filter: drop-shadow(0 0 12px rgba(212, 160, 122, 0.92)) drop-shadow(0 0 24px rgba(226, 179, 143, 0.5));
       opacity: 0;
       pointer-events: none;
-      will-change: background-position, opacity;
+      will-change: opacity;
     }
 
     .w-pf-rim {
@@ -292,7 +296,7 @@
       filter:
         drop-shadow(0 0 2px #FFFFFF)
         drop-shadow(0 0 8px rgba(255, 232, 210, 0.98))
-        drop-shadow(0 0 20px rgba(212, 160, 122, 0.92));
+        drop-shadow(0 0 18px rgba(212, 160, 122, 0.92));
       opacity: 0;
       pointer-events: none;
       will-change: opacity;
@@ -300,43 +304,48 @@
 
     .w-pf-rim-stroke {
       display: inline-block;
+      line-height: 1.08;
+      padding: 0.04em 0.02em;
       color: transparent;
       -webkit-text-stroke: clamp(1.2px, 0.15vw, 2.5px) #FFFFFF;
-      -webkit-mask-image: linear-gradient(
-        118deg,
-        transparent 18%,
-        rgba(255, 255, 255, 0.25) 33%,
-        #ffffff 44%,
-        rgba(255, 255, 255, 0.92) 48%,
-        rgba(255, 255, 255, 0.16) 54%,
-        #ffffff 59%,
-        rgba(255, 255, 255, 0.22) 66%,
-        transparent 78%
+      -webkit-mask-image: radial-gradient(
+        ellipse 72% 44% at var(--rx, 50%) var(--ry, 115%),
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.88) 28%,
+        rgba(255, 255, 255, 0.15) 56%,
+        transparent 76%
       );
-      mask-image: linear-gradient(
-        118deg,
-        transparent 18%,
-        rgba(255, 255, 255, 0.25) 33%,
-        #ffffff 44%,
-        rgba(255, 255, 255, 0.92) 48%,
-        rgba(255, 255, 255, 0.16) 54%,
-        #ffffff 59%,
-        rgba(255, 255, 255, 0.22) 66%,
-        transparent 78%
+      mask-image: radial-gradient(
+        ellipse 72% 44% at var(--rx, 50%) var(--ry, 115%),
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.88) 28%,
+        rgba(255, 255, 255, 0.15) 56%,
+        transparent 76%
       );
-      -webkit-mask-size: 300% 100%;
-      mask-size: 300% 100%;
-      -webkit-mask-position: var(--rx, 122%) 0%;
-      mask-position: var(--rx, 122%) 0%;
+    }
+
+    .w-welcome {
+      position: absolute;
+      left: clamp(28px, 11vw, 180px);
+      top: clamp(90px, 24vh, 210px);
+      z-index: 6;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2rem, 3.8vw, 3.55rem);
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 1.15;
+      white-space: nowrap;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+      clip-path: inset(0 100% 0 0);
+      pointer-events: none;
     }
 
     .w-photo-wrap {
       position: absolute;
-      left: 50%;
+      left: 58%;
       bottom: 0;
-      transform: translateX(-50%);
       z-index: 3;
-      height: clamp(390px, 76vh, 720px);
+      height: clamp(410px, 86vh, 760px);
       width: auto;
       display: flex;
       align-items: flex-end;
@@ -346,8 +355,8 @@
 
     .w-photo {
       height: 100%;
-      width: auto;
-      max-width: 92vw;
+      width: 100%;
+      max-width: none;
       object-fit: contain;
       object-position: bottom center;
       opacity: 0;
@@ -361,47 +370,13 @@
     .w-left {
       position: absolute;
       left: clamp(28px, 4.5vw, 68px);
-      top: 56%;
-      transform: translateY(-42%);
+      top: auto;
+      bottom: clamp(134px, 19vh, 195px);
       z-index: 5;
-      max-width: clamp(230px, 29vw, 420px);
+      max-width: clamp(260px, 44vw, 600px);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-    }
-
-    .w-hello {
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(1.55rem, 2.8vw, 2.65rem);
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 1.1;
-      margin-bottom: 4px;
-      clip-path: inset(0 100% 0 0);
-    }
-
-    .w-name {
-      margin: 0 0 10px;
-      font-family: "Anton", Impact, sans-serif;
-      font-size: clamp(2.45rem, 5vw, 4.65rem);
-      font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      perspective: 700px;
-    }
-
-    .w-name-line {
-      display: block;
-      white-space: nowrap;
-    }
-
-    .w-name-ch {
-      display: inline-block;
-      transform-style: preserve-3d;
-      opacity: 0;
-      will-change: transform, opacity;
     }
 
     .w-role {
@@ -422,19 +397,20 @@
       font-weight: 500;
       line-height: 1.45;
       color: #A6A6A6;
-      max-width: 34ch;
+      max-width: 38ch;
       opacity: 0;
     }
 
     .w-stats {
       position: absolute;
-      right: clamp(28px, 4.5vw, 68px);
-      bottom: clamp(66px, 11vh, 116px);
+      left: clamp(28px, 4.5vw, 68px);
+      right: auto;
+      bottom: clamp(28px, 5vh, 56px);
       z-index: 5;
-      width: clamp(205px, 22vw, 290px);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(14px, 2.2vh, 22px);
+      width: clamp(410px, 47vw, 640px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 32px);
     }
 
     .w-stat {
@@ -531,14 +507,14 @@
       }
 
       .w-portfolio {
-        top: 15.5%;
-        font-size: clamp(3.5rem, 18.5vw, 6.2rem);
-        transform: translate(-50%, -50%) scaleY(1.25);
+        left: 33%;
+        top: 34%;
+        font-size: clamp(2.7rem, 12vw, 4.6rem);
+        transform: translate(-50%, -50%) scaleY(1.24);
       }
 
-      .w-photo-wrap {
-        bottom: 66px;
-        height: min(55svh, 460px);
+      .w-welcome {
+        font-size: clamp(1.45rem, 6.2vw, 1.95rem);
       }
 
       .w-mobile-fade {
@@ -547,9 +523,9 @@
         left: 0;
         right: 0;
         bottom: 0;
-        height: 48%;
+        height: 44%;
         z-index: 4;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.78) 42%, #000000 82%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.82) 38%, #000000 78%);
         pointer-events: none;
       }
 
@@ -563,18 +539,8 @@
         align-items: flex-start;
       }
 
-      .w-hello {
-        font-size: 1.35rem;
-        margin-bottom: 2px;
-      }
-
-      .w-name {
-        font-size: clamp(2.15rem, 10.5vw, 3rem);
-        margin-bottom: 6px;
-      }
-
       .w-role {
-        font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+        font-size: clamp(0.9rem, 3.9vw, 1.08rem);
         margin-bottom: 3px;
       }
 
@@ -3097,22 +3063,19 @@
         </svg>
       </div>
 
+      <div class="w-welcome" id="wWelcome">Welcome to my</div>
+
       <div class="w-portfolio" id="wPortfolio" aria-hidden="true">
         <span class="w-pf-ch" data-char="P">P</span><span class="w-pf-ch" data-char="O">O</span><span class="w-pf-ch" data-char="R">R</span><span class="w-pf-ch" data-char="T">T</span><span class="w-pf-ch" data-char="F">F</span><span class="w-pf-ch" data-char="O">O</span><span class="w-pf-ch" data-char="L">L</span><span class="w-pf-ch" data-char="I">I</span><span class="w-pf-ch" data-char="O">O</span>
       </div>
 
-      <div class="w-photo-wrap">
+      <div class="w-photo-wrap" id="wPhotoWrap">
         <img class="w-photo" id="wPhoto" src="welcome-photo.png" alt="Surya Prashanth" />
       </div>
 
       <div class="w-mobile-fade" aria-hidden="true"></div>
 
       <div class="w-left">
-        <div class="w-hello" id="wHello">Hello, I am</div>
-        <h1 class="w-name" id="wName">
-          <span class="w-name-line" data-word="SURYA"></span>
-          <span class="w-name-line" data-word="PRASHANTH"></span>
-        </h1>
         <div class="w-role" id="wRole">FULL-STACK WEB DEVELOPER</div>
         <div class="w-tags" id="wTags">Web &amp; App Development &middot; Database Integration &middot; Cybersecurity</div>
       </div>
@@ -4042,9 +4005,10 @@
 
         const wStage = document.getElementById("wStage");
         const wCream = document.getElementById("wCream");
+        const wPhotoWrap = document.getElementById("wPhotoWrap");
         const wPhoto = document.getElementById("wPhoto");
-        const wHello = document.getElementById("wHello");
-        const wNameLines = [...document.querySelectorAll("#wName .w-name-line")];
+        const wWelcome = document.getElementById("wWelcome");
+        const wPortfolio = document.getElementById("wPortfolio");
         const wPfChars = [...document.querySelectorAll("#wPortfolio .w-pf-ch")];
         const wTl1 = document.getElementById("wTl1");
         const wTl2 = document.getElementById("wTl2");
@@ -4090,19 +4054,60 @@
           return { ch, fill, bloom, rim, rimStroke };
         });
 
-        // Populate per-letter 3D flip spans for "SURYA" and "PRASHANTH"
-        const nameChars = [];
-        wNameLines.forEach((line) => {
-          const word = line.dataset.word || "";
-          line.textContent = "";
-          for (let i = 0; i < word.length; i++) {
-            const sp = document.createElement("span");
-            sp.className = "w-name-ch";
-            sp.textContent = word[i];
-            line.appendChild(sp);
-            nameChars.push(sp);
+        // Anchor Surya's raised forearm cleanly on top of the last "O" of "PORTFOLIO"
+        // and sit "Welcome to my" cleanly above "P" at any viewport size
+        function alignWelcomeComposition() {
+          const firstFill = pfLayers[0]?.fill;
+          const lastFill = pfLayers[pfLayers.length - 1]?.fill;
+          if (!wStage || !wPhotoWrap || !firstFill || !lastFill) return;
+
+          const stageW = wStage.clientWidth || window.innerWidth;
+          const stageH = wStage.clientHeight || window.innerHeight;
+          const sRect = wStage.getBoundingClientRect();
+          const scaleFactor = sRect.width / stageW || 1;
+          const pRect = firstFill.getBoundingClientRect();
+          const oRect = lastFill.getBoundingClientRect();
+
+          const pLeft = (pRect.left - sRect.left) / scaleFactor;
+          const pTop = (pRect.top - sRect.top) / scaleFactor + (pRect.height / scaleFactor) * 0.145;
+          const oLeft = (oRect.left - sRect.left) / scaleFactor;
+          const oWidth = oRect.width / scaleFactor;
+          const oCenterX = oLeft + oWidth * 0.5;
+          const oVisibleTop = (oRect.top - sRect.top) / scaleFactor + (oRect.height / scaleFactor) * 0.145;
+
+          const isMobile = stageW <= 768;
+
+          if (wWelcome) {
+            const wH = wWelcome.offsetHeight || 42;
+            const wTop = Math.max(isMobile ? 54 : 68, pTop - wH - (isMobile ? 6 : 10));
+            const wLeft = Math.max(isMobile ? 18 : 28, pLeft - (isMobile ? 2 : 6));
+            wWelcome.style.left = `${wLeft.toFixed(1)}px`;
+            wWelcome.style.top = `${wTop.toFixed(1)}px`;
           }
-        });
+
+          // welcome-photo.png (768x1024 RGBA): forearm underside rests at y=283/1024, wrist/hand grip at x=165/768 over "O"
+          const FORE_Y = 0.2764;
+          const FORE_X = 0.215;
+          const RIGHT_EDGE = 0.8294;
+          const ASPECT = 0.75;
+
+          const targetBottom = isMobile ? Math.min(stageH * 0.66, stageH - 250) : stageH;
+          let photoH = (targetBottom - oVisibleTop) / (1 - FORE_Y);
+          const maxHFromWidth = ((stageW - 12 - oCenterX) / (RIGHT_EDGE - FORE_X)) / ASPECT;
+          const maxHFromTop = (oVisibleTop - (isMobile ? 62 : 68)) / FORE_Y;
+          photoH = Math.max(220, Math.min(photoH, maxHFromWidth, maxHFromTop));
+
+          const photoW = photoH * ASPECT;
+          const photoTop = oVisibleTop - photoH * FORE_Y;
+          const photoLeft = oCenterX - photoW * FORE_X;
+
+          wPhotoWrap.style.left = `${photoLeft.toFixed(1)}px`;
+          wPhotoWrap.style.top = `${photoTop.toFixed(1)}px`;
+          wPhotoWrap.style.bottom = "auto";
+          wPhotoWrap.style.transform = "none";
+          wPhotoWrap.style.width = `${photoW.toFixed(1)}px`;
+          wPhotoWrap.style.height = `${photoH.toFixed(1)}px`;
+        }
 
         // Build radial convex spherical lens displacement map for smooth curved zoom warp
         (function buildLensMap() {
@@ -4183,6 +4188,15 @@
         waitForAssets().then(() => {
           if (introFinished) return;
 
+          alignWelcomeComposition();
+          window.addEventListener(
+            "resize",
+            () => {
+              if (!introFinished && (!introTl || introTl.time() < 7.4)) alignWelcomeComposition();
+            },
+            { signal: scrollLockCtrl.signal }
+          );
+
           // Reduced-motion or offline GSAP fallback: clean simple fade
           if (reducedMotion || !window.gsap) {
             if (window.gsap) {
@@ -4196,7 +4210,7 @@
               });
               window.gsap.set(pfLayers.map((l) => l.fill), { opacity: 1, filter: "brightness(1)" });
               window.gsap.set(pfLayers.flatMap((l) => [l.bloom, l.rim]), { opacity: 0 });
-              window.gsap.set([wPhoto, wHello, nameChars, wRole, wTags, wTl1, wTl2, wAvail, wStar], { opacity: 1, clipPath: "none" });
+              window.gsap.set([wPhoto, wWelcome, wRole, wTags, wTl1, wTl2, wAvail, wStar], { opacity: 1, clipPath: "none" });
               window.gsap.to(welcomeGate, { opacity: 0, duration: 0.7, delay: 0.5, onComplete: cleanupIntro });
             } else {
               cleanupIntro();
@@ -4207,110 +4221,102 @@
           const g = window.gsap;
           introTl = g.timeline({ onComplete: cleanupIntro });
 
-          // 0.0–2.2s: "PORTFOLIO" lights up letter by letter L->R with crisp edge rim flash & peach light sweep
+          // 0.0–2.05s: "PORTFOLIO" tight light wave flowing sequentially down -> up -> down from P to O
           pfLayers.forEach(({ fill, bloom, rim, rimStroke }, idx) => {
-            const tStart = idx * 0.165;
+            const tStart = idx * 0.18;
+            const goingUp = idx % 2 === 0; // P: down->up, O: up->down, R: down->up, ... O: down->up
+            const yStart = goingUp ? "96%" : "8%";
+            const yEnd = goingUp ? "8%" : "96%";
+
             introTl.fromTo(
               fill,
-              { opacity: 0, filter: "brightness(0.55)" },
-              { opacity: 1, filter: "brightness(1.55)", duration: 0.34, ease: "power2.out" },
+              { opacity: 0, filter: "brightness(0.45)" },
+              { opacity: 1, filter: "brightness(1.55)", duration: 0.24, ease: "power2.out" },
               tStart
             );
             introTl.to(
               fill,
-              { filter: "brightness(1)", duration: 0.56, ease: "power2.inOut" },
-              tStart + 0.34
+              { filter: "brightness(1)", duration: 0.34, ease: "power2.inOut" },
+              tStart + 0.24
             );
+
             introTl.fromTo(
               bloom,
-              { opacity: 0, backgroundPosition: "120% 0%" },
-              { opacity: 1, backgroundPosition: "52% 0%", duration: 0.36, ease: "power1.in" },
+              { opacity: 0, "--bx": "12%", "--by": yStart },
+              { opacity: 1, "--bx": "50%", "--by": "50%", duration: 0.24, ease: "power1.inOut" },
               tStart
             );
             introTl.to(
               bloom,
-              { opacity: 0, backgroundPosition: "-22% 0%", duration: 0.54, ease: "power2.out" },
-              tStart + 0.36
+              { opacity: 0, "--bx": "88%", "--by": yEnd, duration: 0.28, ease: "power2.out" },
+              tStart + 0.24
             );
+
             introTl.fromTo(
               rim,
               { opacity: 0 },
-              { opacity: 1, duration: 0.14, ease: "power3.out" },
+              { opacity: 1, duration: 0.1, ease: "power2.out" },
               tStart
             );
             introTl.to(
               rim,
-              { opacity: 0, duration: 0.44, ease: "power2.in" },
-              tStart + 0.46
+              { opacity: 0, duration: 0.22, ease: "power2.in" },
+              tStart + 0.34
             );
             introTl.fromTo(
               rimStroke,
-              { "--rx": "122%" },
-              { "--rx": "-22%", duration: 0.88, ease: "power1.inOut" },
+              { "--rx": "10%", "--ry": yStart },
+              { "--rx": "90%", "--ry": yEnd, duration: 0.54, ease: "sine.inOut" },
               tStart
             );
           });
 
-          // 1.7–2.3s: "Hello, I am" writes in L->R
-          introTl.fromTo(
-            wHello,
-            { clipPath: "inset(0 100% 0 0)" },
-            { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.inOut" },
-            1.7
-          );
+          // 1.65–2.25s: "Welcome to my" writes in L->R cleanly above "PORTFOLIO"
+          if (wWelcome) {
+            introTl.fromTo(
+              wWelcome,
+              { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.inOut" },
+              1.65
+            );
+          }
 
-          // 2.3–2.8s: White-shirt photo fades in and rises slightly
+          // 2.25–2.9s: Leaning striped-shirt photo rises smoothly so forearm settles onto last "O"
           introTl.fromTo(
             wPhoto,
-            { opacity: 0, y: 34 },
-            { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
-            2.3
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+            2.25
           );
 
-          // 2.7–4.0s: "SURYA PRASHANTH" letter-by-letter with subtle 3D flip
-          introTl.fromTo(
-            nameChars,
-            { opacity: 0, rotationX: -72, rotationY: 22, y: 18 },
-            {
-              opacity: 1,
-              rotationX: 0,
-              rotationY: 0,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.068,
-              ease: "back.out(1.4)"
-            },
-            2.7
-          );
-
-          // 4.3–5.5s: Top texts & star reveal L->R + star rotates, then role & small grey text fade in
+          // 3.15–4.45s: Top texts & star reveal L->R + star rotates, then role & small grey text fade in
           introTl.fromTo(
             [wTl1, wTl2, wAvail],
             { clipPath: "inset(0 100% 0 0)" },
             { clipPath: "inset(0 0% 0 0)", duration: 0.55, stagger: 0.14, ease: "power2.out" },
-            4.3
+            3.15
           );
           introTl.fromTo(
             wStar,
             { opacity: 0, scale: 0.3, rotation: -180 },
             { opacity: 1, scale: 1, rotation: 0, duration: 0.85, ease: "power3.out" },
-            4.45
+            3.35
           );
           introTl.fromTo(
             [wRole, wTags],
             { opacity: 0, y: 10 },
             { opacity: 1, y: 0, duration: 0.55, stagger: 0.16, ease: "power2.out" },
-            4.85
+            3.75
           );
 
-          // 5.8–7.5s: 3 stats count up from 0, labels fade in, and thin bottom lines draw
+          // 4.8–6.6s: 3 stats count up from 0, labels fade in, and thin bottom lines draw
           wStatItems.forEach((item, idx) => {
             const numEl = item.querySelector(".w-stat__num");
             const lblEl = item.querySelector(".w-stat__lbl");
             const lineEl = item.querySelector(".w-stat__line");
             const target = Number(numEl?.dataset.target || 0);
             const suffix = numEl?.dataset.suffix || "";
-            const tStat = 5.8 + idx * 0.28;
+            const tStat = 4.8 + idx * 0.28;
             const counter = { val: 0 };
 
             introTl.fromTo(
