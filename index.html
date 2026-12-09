@@ -2204,6 +2204,31 @@
       pointer-events: none;
     }
 
+    .phone--land {
+      width: min(390px, 100%);
+      height: auto;
+      aspect-ratio: 1544 / 720;
+      border-radius: 26px;
+      padding: 7px;
+      transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg);
+    }
+
+    .card:hover .phone--land {
+      transform: rotateY(-7deg) rotateX(2deg) rotateZ(0.2deg);
+    }
+
+    .phone--land .phone__screen {
+      border-radius: 20px;
+    }
+
+    .phone--land .phone__screen--media .island-pill {
+      top: 50%;
+      left: 6px;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 30px;
+    }
+
     .phone__status {
       display: flex;
       align-items: center;
@@ -2873,6 +2898,26 @@
         transform: none;
       }
 
+      .card__mock--land {
+        min-height: 150px;
+      }
+
+      .phone--land {
+        width: min(310px, 100%);
+        border-radius: 20px;
+        padding: 5px;
+      }
+
+      .phone--land .phone__screen {
+        border-radius: 15px;
+      }
+
+      .phone--land .phone__screen--media .island-pill {
+        left: 5px;
+        width: 6px;
+        height: 24px;
+      }
+
       .card.flip .card__info {
         order: 1;
       }
@@ -3094,7 +3139,7 @@
         </div>
         <div class="w-stat">
           <div class="w-stat__top">
-            <span class="w-stat__num" data-target="10" data-suffix="">0</span>
+            <span class="w-stat__num" data-target="11" data-suffix="">0</span>
             <span class="w-stat__lbl">Projects <br />Built</span>
           </div>
           <div class="w-stat__line"></div>
@@ -3279,7 +3324,7 @@
                 <ul>
                   <li>Mobile apps built with React Native, Expo &amp; Capacitor</li>
                   <li>Custom animations, 360&deg; product views &amp; motion sensors</li>
-                  <li>Supabase Auth, real-time messaging &amp; HRMS portals</li>
+                  <li>Supabase Auth, HRMS portals &amp; 3D arena gaming</li>
                 </ul>
               </div>
             </div>
@@ -3427,7 +3472,7 @@
             <h1 id="roomTitle">Selected work</h1>
             <p id="roomSub">Live web apps, machine learning security tools, and mobile builds.</p>
           </div>
-          <button type="button" class="btn btn-ghost" id="showAllProjectsBtn">Show all 10 projects</button>
+          <button type="button" class="btn btn-ghost" id="showAllProjectsBtn">Show all 11 projects</button>
         </div>
       </div>
 
@@ -3638,7 +3683,7 @@
           </div>
         </article>
 
-        <!-- DOOR 1: APP DEVELOPMENT (3/3) — HRMS App -->
+        <!-- DOOR 1: APP DEVELOPMENT (4/5) — HRMS App -->
         <article class="card flip" data-doors="1" style="--ci:3; --c1:#1e3a5f; --c2:#0c1726;">
           <div class="card__info">
             <div class="card__meta">
@@ -3675,11 +3720,48 @@
           </div>
         </article>
 
+        <!-- DOOR 1: APP DEVELOPMENT (5/5) — Arena Gaming App -->
+        <article class="card" data-doors="1" style="--ci:4; --c1:#5a1919; --c2:#1a0709;">
+          <div class="card__info">
+            <div class="card__meta">
+              <span class="card__appicon">07</span>
+              <span class="card__tag">App Development &middot; 3D Mobile Action Game</span>
+            </div>
+            <h2>Arena Gaming App &mdash; Surya Fight Club</h2>
+            <p>Landscape 3D mobile combat game featuring 12 unlockable Heroes and Villains with win-based Mastery tracking, Armory &amp; Jutsu upgrades, multi-difficulty enemy waves, virtual joystick movement, combo and strike controls, and Chakra-powered skills.</p>
+            <div class="card__pills">
+              <span class="card__pill">Mobile Game</span>
+              <span class="card__pill">3D Arena Combat</span>
+              <span class="card__pill">12 Fighters</span>
+              <span class="card__pill">Virtual Joystick &amp; Combos</span>
+            </div>
+            <div class="card__actions">
+              <span class="card__link card__link--muted">Mobile Build &middot; Android</span>
+              <span class="card__cap">Screen recording on mobile</span>
+            </div>
+          </div>
+          <div class="card__mock card__mock--land" aria-hidden="true">
+            <div class="phone phone--land">
+              <div class="phone__screen phone__screen--media">
+                <span class="island-pill" aria-hidden="true"></span>
+                <video
+                  src="App Recarding/Screenrecording_20261209_160727.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- DOOR 2: DATABASE INTEGRATION (1/2) — Supabase Desktop View -->
         <article class="card" data-doors="2" style="--ci:0; --c1:#234738; --c2:#0e1d17;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">07</span>
+              <span class="card__appicon">08</span>
               <span class="card__tag">Database Integration &middot; Supabase</span>
             </div>
             <h2>Supabase Database Architecture</h2>
@@ -3716,7 +3798,7 @@
         <article class="card flip" data-doors="2" style="--ci:1; --c1:#14533c; --c2:#082018;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">08</span>
+              <span class="card__appicon">09</span>
               <span class="card__tag">Database Integration &middot; MongoDB Atlas</span>
             </div>
             <h2>MongoDB Atlas Cloud Database</h2>
@@ -3753,7 +3835,7 @@
         <article class="card" data-doors="3" style="--ci:0; --c1:#22304a; --c2:#0e1524;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">09</span>
+              <span class="card__appicon">10</span>
               <span class="card__tag">Cybersecurity &middot; NLP &amp; Flask</span>
             </div>
             <h2>Phishing Email Detection System</h2>
@@ -3791,7 +3873,7 @@
         <article class="card flip" data-doors="3" style="--ci:1; --c1:#a4552c; --c2:#3f1e0e;">
           <div class="card__info">
             <div class="card__meta">
-              <span class="card__appicon">10</span>
+              <span class="card__appicon">11</span>
               <span class="card__tag">Cybersecurity &middot; Anomaly Detection</span>
             </div>
             <h2>CardGuard &mdash; Fraud Detection System</h2>
@@ -4838,7 +4920,7 @@
 
       const doorMeta = [
         { kicker: "01 / Web", title: "Web Development", sub: "Ripe 3D Store, Secure Digital Legacy System, and Surya Fashion Premium (Web)." },
-        { kicker: "02 / Mobile", title: "App Development", sub: "Surya Fashion Premium (Android), ApnaStage, Muscle App (Surya Fit), and HRMS App." },
+        { kicker: "02 / Mobile", title: "App Development", sub: "Surya Fashion Premium (Android), ApnaStage, Muscle App (Surya Fit), HRMS App, and Arena Gaming App." },
         { kicker: "03 / Data", title: "Database Integration", sub: "Supabase PostgreSQL architecture and MongoDB Atlas cloud database integration." },
         { kicker: "04 / Security", title: "Cybersecurity", sub: "Phishing Email Detection System and CardGuard Fraud Detection System." }
       ];
