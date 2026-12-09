@@ -196,35 +196,6 @@
       clip-path: inset(0 100% 0 0);
     }
 
-    .w-top-right {
-      position: absolute;
-      top: clamp(24px, 4.2vh, 44px);
-      right: clamp(28px, 4.5vw, 68px);
-      z-index: 6;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .w-avail {
-      font-family: "Onest", sans-serif;
-      font-size: clamp(11px, 1.1vw, 14px);
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      clip-path: inset(0 100% 0 0);
-    }
-
-    .w-star {
-      width: clamp(20px, 2.2vw, 28px);
-      height: clamp(20px, 2.2vw, 28px);
-      color: #D4A07A;
-      opacity: 0;
-      transform-origin: center center;
-      flex-shrink: 0;
-    }
-
     .w-portfolio {
       position: absolute;
       left: 48%;
@@ -489,21 +460,6 @@
 
       .w-tl-2 {
         font-size: 9.5px;
-      }
-
-      .w-top-right {
-        top: 22px;
-        right: 18px;
-        gap: 7px;
-      }
-
-      .w-avail {
-        font-size: 9.5px;
-      }
-
-      .w-star {
-        width: 16px;
-        height: 16px;
       }
 
       .w-portfolio {
@@ -3056,13 +3012,6 @@
         <span class="w-tl-2" id="wTl2">WEB &amp; MOBILE APPS</span>
       </div>
 
-      <div class="w-top-right">
-        <span class="w-avail" id="wAvail">OPEN TO WORK</span>
-        <svg class="w-star" id="wStar" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-          <path d="M16 1C16.8 11.2 20.8 15.2 31 16C20.8 16.8 16.8 20.8 16 31C15.2 20.8 11.2 16.8 1 16C11.2 15.2 15.2 11.2 16 1Z" />
-        </svg>
-      </div>
-
       <div class="w-welcome" id="wWelcome">Welcome to my</div>
 
       <div class="w-portfolio" id="wPortfolio" aria-hidden="true">
@@ -4012,8 +3961,6 @@
         const wPfChars = [...document.querySelectorAll("#wPortfolio .w-pf-ch")];
         const wTl1 = document.getElementById("wTl1");
         const wTl2 = document.getElementById("wTl2");
-        const wAvail = document.getElementById("wAvail");
-        const wStar = document.getElementById("wStar");
         const wRole = document.getElementById("wRole");
         const wTags = document.getElementById("wTags");
         const wStatItems = [...document.querySelectorAll("#wStats .w-stat")];
@@ -4210,7 +4157,7 @@
               });
               window.gsap.set(pfLayers.map((l) => l.fill), { opacity: 1, filter: "brightness(1)" });
               window.gsap.set(pfLayers.flatMap((l) => [l.bloom, l.rim]), { opacity: 0 });
-              window.gsap.set([wPhoto, wWelcome, wRole, wTags, wTl1, wTl2, wAvail, wStar], { opacity: 1, clipPath: "none" });
+              window.gsap.set([wPhoto, wWelcome, wRole, wTags, wTl1, wTl2], { opacity: 1, clipPath: "none" });
               window.gsap.to(welcomeGate, { opacity: 0, duration: 0.7, delay: 0.5, onComplete: cleanupIntro });
             } else {
               cleanupIntro();
@@ -4289,18 +4236,12 @@
             2.25
           );
 
-          // 3.15–4.45s: Top texts & star reveal L->R + star rotates, then role & small grey text fade in
+          // 3.15–4.45s: Top texts reveal L->R, then role & small grey text fade in
           introTl.fromTo(
-            [wTl1, wTl2, wAvail],
+            [wTl1, wTl2],
             { clipPath: "inset(0 100% 0 0)" },
             { clipPath: "inset(0 0% 0 0)", duration: 0.55, stagger: 0.14, ease: "power2.out" },
             3.15
-          );
-          introTl.fromTo(
-            wStar,
-            { opacity: 0, scale: 0.3, rotation: -180 },
-            { opacity: 1, scale: 1, rotation: 0, duration: 0.85, ease: "power3.out" },
-            3.35
           );
           introTl.fromTo(
             [wRole, wTags],
