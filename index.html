@@ -3075,7 +3075,7 @@
   <section class="welcome" id="welcomeGate" role="dialog" aria-modal="true" aria-label="Portfolio Introduction">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
       <defs>
-        <filter id="wWarpFilter" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <filter id="wWarpFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feImage id="wWarpImg" result="dispMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" />
           <feDisplacementMap id="wWarpDisp" in="SourceGraphic" in2="dispMap" scale="0" xChannelSelector="R" yChannelSelector="G" />
         </filter>
@@ -4104,10 +4104,10 @@
           }
         });
 
-        // Build radial spherical lens displacement map for 8.5s–9.5s curved warp
+        // Build radial convex spherical lens displacement map for smooth curved zoom warp
         (function buildLensMap() {
           if (!wWarpImg) return;
-          const size = 256;
+          const size = 128;
           const c = document.createElement("canvas");
           c.width = size;
           c.height = size;
@@ -4120,9 +4120,9 @@
             for (let x = 0; x < size; x++) {
               const dx = (x / (size - 1) - 0.5) * 2;
               const r = Math.hypot(dx, dy);
-              const curve = Math.min(1.1, r * r * 0.92);
-              const rCh = Math.max(0, Math.min(255, Math.round(128 + dx * curve * 124)));
-              const gCh = Math.max(0, Math.min(255, Math.round(128 + dy * curve * 124)));
+              const curve = Math.min(1.0, Math.pow(r, 1.15) * 1.12);
+              const rCh = Math.max(0, Math.min(255, Math.round(128 - dx * curve * 122)));
+              const gCh = Math.max(0, Math.min(255, Math.round(128 - dy * curve * 122)));
               const idx = (y * size + x) * 4;
               d[idx] = rCh;
               d[idx + 1] = gCh;
@@ -4345,38 +4345,55 @@
             );
           });
 
-          // 7.5–8.5s: Hold with slow zoom-in
-          introTl.to(wStage, { scale: 1.02, duration: 1.0, ease: "none" }, 7.5);
-
-          // 8.5–9.5s: Fast curved bending lens distortion zoom + cream flash reveal to landing page
-          introTl.to(
-            wCream,
-            { opacity: 1, duration: 0.35, ease: "power2.inOut" },
-            8.5
-          );
+          // 7.5–8.3s: Hold with gentle zoom-in (warm warp filter cleanly before transition)
           if (wWarpDisp) {
-            introTl.set(wStage, { filter: "url(#wWarpFilter)" }, 8.5);
+            introTl.set(wStage, { filter: "url(#wWarpFilter)" }, 7.5);
+          }
+          introTl.to(wStage, { scale: 1.03, duration: 0.8, ease: "none" }, 7.5);
+
+          // 8.3–9.85s: Visible smooth curved lens zoom + circular iris + silky cream dissolve to dashboard
+          if (skipIntroBtn) {
             introTl.to(
-              wWarpDisp,
-              { attr: { scale: 240 }, duration: 0.68, ease: "power3.in" },
-              8.5
+              skipIntroBtn,
+              { opacity: 0, pointerEvents: "none", duration: 0.25, ease: "power1.out" },
+              8.35
             );
           }
+          introTl.to(
+            wCream,
+            { opacity: 0.94, duration: 0.48, ease: "power1.inOut" },
+            8.52
+          );
+          if (wWarpDisp) {
+            introTl.to(
+              wWarpDisp,
+              { attr: { scale: 260 }, duration: 1.05, ease: "power2.inOut" },
+              8.3
+            );
+          }
+          introTl.to(
+            wStage,
+            {
+              scale: 1.98,
+              duration: 1.15,
+              ease: "power2.inOut"
+            },
+            8.3
+          );
           introTl.fromTo(
             wStage,
-            { clipPath: "circle(100% at 50% 50%)" },
+            { clipPath: "circle(88% at 50% 46%)" },
             {
-              scale: 1.85,
-              clipPath: "circle(0% at 50% 50%)",
-              duration: 0.68,
-              ease: "power3.in"
+              clipPath: "circle(0% at 50% 46%)",
+              duration: 0.85,
+              ease: "power2.inOut"
             },
-            8.5
+            8.6
           );
           introTl.to(
             welcomeGate,
-            { opacity: 0, duration: 0.32, ease: "power2.out" },
-            9.18
+            { opacity: 0, duration: 0.78, ease: "power2.out" },
+            9.02
           );
         });
       })();
